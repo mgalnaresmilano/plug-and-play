@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PnP_Entity__c</fullName>
+    <inlineHelpText>Entidad legal de Plug &amp; Play que contrata y factura a esta cuenta.</inlineHelpText>
+    <label>Entidad PNPTC</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Plug &amp; Play, LLC</fullName>
+                <default>false</default>
+                <label>Plug &amp; Play, LLC</label>
+            </value>
+            <value>
+                <fullName>Plug and Play Japan KK</fullName>
+                <default>false</default>
+                <label>Plug and Play Japan KK</label>
+            </value>
+            <value>
+                <fullName>Plug &amp; Play EMEA GmbH</fullName>
+                <default>false</default>
+                <label>Plug &amp; Play EMEA GmbH</label>
+            </value>
+            <value>
+                <fullName>Plug and Play Spain S.L.</fullName>
+                <default>false</default>
+                <label>Plug and Play Spain S.L.</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

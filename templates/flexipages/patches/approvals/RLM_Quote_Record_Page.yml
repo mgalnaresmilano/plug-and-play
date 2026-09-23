@@ -3,8 +3,18 @@ feature_flag: approvals
 # Adds approval submission action and approval-tracking fields to the Quote record page.
 # Note: All fields use RLM_ prefix (not RC_) per project naming standards.
 patches:
+  # Banner de aprobación de descuento (LWC) arriba del todo, justo debajo del
+  # path assistant y encima de las pestañas. Avisa cuando el descuento supera el
+  # umbral e incluye el botón Submit for Approval.
+  - type: add_component
+    region: header
+    component: "c:rlmQuoteApprovalBanner"
+    identifier: rlm_quote_approval_banner
+    after_identifier: runtime_sales_pathassistant_pathAssistant
+    properties: {}
+
   - type: insert_action
-    after: "CreateContract"
+    after: "BrowseCatalog"
     actions:
       - "Quote.RLM_Submit_for_Approval"
 

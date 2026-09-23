@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Accion nativa de Transaction Management. Se llama desde el flow y no desde Apex porque createOrderFromQuote no esta expuesta a Invocable.Action.createStandardAction.</description>
+        <name>Crear_Pedido</name>
+        <label>Crear el pedido desde la quote</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>createOrderFromQuote</actionName>
+        <actionType>createOrderFromQuote</actionType>
+        <connector>
+            <targetReference>Arrancar_Ciclo</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Absorber_Fallo</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>quoteRecordId</name>
+            <value>
+                <elementReference>$Record.SourceQuoteId</elementReference>
+            </value>
+        </inputParameters>
+        <outputParameters>
+            <assignToReference>pedidoId</assignToReference>
+            <name>orderId</name>
+        </outputParameters>
+        <storeOutputAutomatically>false</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <description>Arranca el resto de la cadena. La accion solo encola un Queueable: activar el pedido, activar el contrato, esperar a los billing schedules y emitir la factura ocurre fuera de esta transaccion porque depende de procesos asincronos de la plataforma.</description>
+        <name>Arrancar_Ciclo</name>
+        <label>Arrancar el ciclo de ingresos</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>PnP_ContractSignedOrchestrator</actionName>
+        <actionType>apex</actionType>
+        <faultConnector>
+            <targetReference>Absorber_Fallo</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>contractId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>orderId</name>
+            <value>
+                <elementReference>pedidoId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>PnP_ContractSignedOrchestrator</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <description>Segunda pasada, cinco minutos despues. Los billing schedules tardan en materializarse mas de lo que un encadenado de Queueables puede esperar, asi que la espera larga la hace el camino programado del flow, que es el unico sitio de la plataforma donde esperar sale gratis. El orquestador es idempotente: si la primera pasada ya activo y facturo, esta no hace nada.</description>
+        <name>Rematar_Facturacion</name>
+        <label>Rematar la facturacion</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>PnP_ContractSignedOrchestrator</actionName>
+        <actionType>apex</actionType>
+        <faultConnector>
+            <targetReference>Absorber_Fallo</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>contractId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>PnP_ContractSignedOrchestrator</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>66.0</apiVersion>
+    <assignments>
+        <description>Sumidero de fallos. El contrato ya esta firmado cuando corre este camino, asi que dejar escapar el fallo solo produciria un correo de error al administrador sin arreglar nada.</description>
+        <name>Absorber_Fallo</name>
+        <label>Absorber el fallo</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>mensajeDeFallo</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Cuando un contrato Plug &amp; Play pasa a Signed, encadena todo el ciclo de ingresos: crea el pedido desde la quote de origen y deja que PnP_ContractSignedOrchestrator lo active (lo que dispara la descomposicion DRO, los assets y los billing schedules via los flows RLM ya activos), active el contrato y emita la factura nativa en Posted. Corre por el camino asincrono porque la accion nativa que mueve el estado sigue trabajando dentro de la misma transaccion. El filtro exige que el registro pase a Signed, no que ya lo este, asi que cada firma dispara la cadena una sola vez. Acepta tambien Activated porque la plataforma revalida las condiciones de entrada antes de ejecutar un camino programado: a los cinco minutos la cadena ya ha activado el contrato, y con el filtro ceñido a Signed el camino se descartaba y la factura no llegaba a emitirse. Pasar de Signed a Activated no vuelve a disparar nada: el registro ya cumplia la condicion, asi que no la pasa a cumplir.</description>
+    <environments>Default</environments>
+    <interviewLabel>PnP Contract Signed Automation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>PnP Contract Signed Automation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>(1 OR 2) AND 3</filterLogic>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Signed</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Activated</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SourceQuoteId</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Contract</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <scheduledPaths>
+            <name>Tras_la_firma</name>
+            <connector>
+                <targetReference>Crear_Pedido</targetReference>
+            </connector>
+            <pathType>AsyncAfterCommit</pathType>
+        </scheduledPaths>
+        <scheduledPaths>
+            <name>Cinco_minutos_despues</name>
+            <connector>
+                <targetReference>Rematar_Facturacion</targetReference>
+            </connector>
+            <label>Cinco minutos despues</label>
+            <offsetNumber>5</offsetNumber>
+            <offsetUnit>Minutes</offsetUnit>
+            <timeSource>RecordTriggerEvent</timeSource>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Pedido devuelto por createOrderFromQuote. Si la accion se resuelve de forma asincrona llega vacio y el orquestador lo busca por la quote de origen.</description>
+        <name>pedidoId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Recoge el mensaje del fallo para que el camino asincrono termine limpio. No se persiste en ningun sitio.</description>
+        <name>mensajeDeFallo</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

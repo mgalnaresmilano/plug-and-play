@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Plug &amp; Play Sales Cockpit</masterLabel>
+    <description>Dashboard de home page para jefe de ventas de Plug &amp; Play con KPIs de la discovery (pipeline, ARR, facturado, descuentos, aprobaciones, milestones, renovaciones, servicios). Datos MOCK para demo.</description>
+    <targets>
+        <target>lightning__HomePage</target>
+        <target>lightning__AppPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__HomePage,lightning__AppPage">
+            <property
+                name="cardTitle"
+                type="String"
+                label="Título del panel"
+                default="Sales Cockpit"
+            />
+            <property
+                name="userGreeting"
+                type="String"
+                label="Nombre para el saludo"
+                default="Nacho"
+            />
+            <property
+                name="defaultPeriod"
+                type="String"
+                label="Periodo por defecto (QTD, YTD, L12M)"
+                default="YTD"
+            />
+            <property
+                name="defaultCurrency"
+                type="String"
+                label="Divisa por defecto (USD, EUR, JPY)"
+                default="USD"
+            />
+            <property name="hideForecast" type="Boolean" label="Ocultar Forecast" default="false" />
+            <property name="hideFunnel" type="Boolean" label="Ocultar Embudo" default="false" />
+            <property
+                name="hideServices"
+                type="Boolean"
+                label="Ocultar Servicios más vendidos"
+                default="false"
+            />
+            <property
+                name="hideVertical"
+                type="Boolean"
+                label="Ocultar Mix por vertical"
+                default="false"
+            />
+            <property
+                name="hideApprovals"
+                type="Boolean"
+                label="Ocultar Aprobaciones"
+                default="false"
+            />
+            <property
+                name="hideRenewals"
+                type="Boolean"
+                label="Ocultar Renovaciones"
+                default="false"
+            />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

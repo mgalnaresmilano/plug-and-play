@@ -1,0 +1,338 @@
+<template>
+    <div class="brief">
+        <!-- ===== Cabecera ===== -->
+        <header class="brief-header">
+            <div class="header-main">
+                <span class="account-mark">{data.header.tier}</span>
+                <div class="header-titles">
+                    <p class="eyebrow">{cardTitle}</p>
+                    <h1 class="brief-title">{data.header.name}</h1>
+                    <div class="chip-row">
+                        <span class="chip chip-accent">{data.header.vertical}</span>
+                        <span class="chip">{data.header.program}</span>
+                        <span class="chip">{data.header.partnerSince}</span>
+                        <span class="chip">{data.header.renewal}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-side">
+                <span class="updated-chip" title="Datos de demo (mock)">
+                    <span class="live-dot"></span> Analizado hoy
+                </span>
+                <lightning-button
+                    variant="brand-outline"
+                    label="Volver a analizar"
+                    icon-name="utility:refresh"
+                    onclick={handleRefresh}
+                ></lightning-button>
+            </div>
+        </header>
+
+        <!-- ===== KPIs ===== -->
+        <p class="section-title">Indicadores de la cuenta</p>
+        <section class="kpi-grid">
+            <template for:each={data.kpis} for:item="k">
+                <article key={k.id} class={k.cardClass}>
+                    <div class="kpi-top">
+                        <span class="kpi-icon" style={k.iconStyle}>
+                            <lightning-icon
+                                icon-name={k.icon}
+                                size="x-small"
+                                variant="inverse"
+                            ></lightning-icon>
+                        </span>
+                        <span class={k.deltaClass}>
+                            <template if:true={k.showUp}>&#9650;</template>
+                            <template if:true={k.showDown}>&#9660;</template>
+                            {k.deltaLabel}
+                        </span>
+                    </div>
+                    <p class="kpi-label">{k.label}</p>
+                    <p
+                        class="kpi-value"
+                        style={k.valueStyle}
+                        data-counter
+                        data-value={k.value}
+                        data-display={k.display}
+                        data-format={k.format}
+                        data-symbol={k.symbol}
+                    >
+                        {k.display}
+                    </p>
+                    <p class="kpi-sub">{k.sublabel}</p>
+
+                    <template if:true={k.hasProgress}>
+                        <div class="progress-track">
+                            <span
+                                class="progress-fill"
+                                style={k.progressStyle}
+                                data-bar
+                                data-width={k.progressWidth}
+                            ></span>
+                        </div>
+                        <p class="progress-label">{k.progressLabel}</p>
+                    </template>
+
+                    <p class="kpi-note">{k.note}</p>
+                </article>
+            </template>
+        </section>
+
+        <!-- ===== Agente: resumen + sugerencias ===== -->
+        <div class="widgets">
+            <template if:true={showSummary}>
+                <section class="widget widget-ai">
+                    <div class="widget-head">
+                        <h2>
+                            <lightning-icon
+                                icon-name="utility:einstein"
+                                size="x-small"
+                                class="head-icon"
+                            ></lightning-icon>
+                            Resumen del agente
+                        </h2>
+                        <span class="widget-hint">Generado sobre 18 actividades y 6 casos</span>
+                    </div>
+                    <p class="ai-headline">{data.summary.headline}</p>
+                    <template for:each={data.summary.paragraphs} for:item="p">
+                        <p key={p.id} class="ai-text">{p.text}</p>
+                    </template>
+                    <div class="confidence">
+                        <span class="confidence-label">Confianza del análisis</span>
+                        <div class="confidence-track">
+                            <span
+                                class="confidence-fill"
+                                data-bar
+                                data-width={data.summary.confidence}
+                            ></span>
+                        </div>
+                        <strong>{data.summary.confidence}%</strong>
+                    </div>
+                </section>
+            </template>
+
+            <template if:true={showSuggestions}>
+                <section class="widget">
+                    <div class="widget-head">
+                        <h2>
+                            <lightning-icon
+                                icon-name="utility:sparkles"
+                                size="x-small"
+                                class="head-icon"
+                            ></lightning-icon>
+                            Qué hacer ahora
+                        </h2>
+                        <span class="widget-hint">Ordenado por impacto</span>
+                    </div>
+                    <ul class="rows">
+                        <template for:each={data.suggestions} for:item="s">
+                            <li
+                                key={s.id}
+                                class="data-row suggestion"
+                                data-id={s.id}
+                                onclick={handleSuggestionClick}
+                            >
+                                <span class="rank">{s.rank}</span>
+                                <span class="row-main">
+                                    <strong>{s.title}</strong>
+                                    <em>{s.detail}</em>
+                                </span>
+                                <span class="row-tail">
+                                    <span class={s.impactClass}>{s.impact}</span>
+                                    <span class={s.priorityClass}>{s.priority}</span>
+                                </span>
+                                <span class="row-chevron">&#8250;</span>
+                            </li>
+                        </template>
+                    </ul>
+                </section>
+            </template>
+
+            <!-- ===== Mapa de relación ===== -->
+            <template if:true={showContacts}>
+                <section class="widget">
+                    <div class="widget-head">
+                        <h2>Mapa de relación</h2>
+                        <span class="widget-hint">5 contactos</span>
+                    </div>
+                    <ul class="rows">
+                        <template for:each={data.contacts} for:item="c">
+                            <li key={c.id} class="data-row">
+                                <span class="avatar" style={c.avatarStyle}>{c.initials}</span>
+                                <span class="row-main">
+                                    <strong>{c.name}</strong>
+                                    <em>{c.title}</em>
+                                </span>
+                                <span class="row-tail">
+                                    <span class={c.roleClass}>{c.role}</span>
+                                    <span class={c.sentimentClass}>{c.sentiment}</span>
+                                </span>
+                                <span class="row-age">{c.lastTouch}</span>
+                            </li>
+                        </template>
+                    </ul>
+                </section>
+            </template>
+
+            <!-- ===== Riesgos ===== -->
+            <template if:true={showRisks}>
+                <section class="widget">
+                    <div class="widget-head">
+                        <h2>Señales de riesgo</h2>
+                        <span class="widget-hint">3 activas</span>
+                    </div>
+                    <ul class="rows">
+                        <template for:each={data.risks} for:item="r">
+                            <li key={r.id} class="data-row">
+                                <span class={r.severityClass}>{r.severity}</span>
+                                <span class="row-main">
+                                    <strong>{r.title}</strong>
+                                    <em>{r.detail}</em>
+                                </span>
+                            </li>
+                        </template>
+                    </ul>
+                </section>
+            </template>
+
+            <!-- ===== Oportunidades abiertas ===== -->
+            <template if:true={showOpportunities}>
+                <section class="widget">
+                    <div class="widget-head">
+                        <h2>Oportunidades abiertas</h2>
+                        <span class="widget-kpi">$580K</span>
+                    </div>
+                    <p class="widget-hint list-hint">Pincha una para ver sus KPIs</p>
+                    <ul class="opp-list">
+                        <template for:each={data.opportunities} for:item="o">
+                            <li
+                                key={o.id}
+                                class="opp-row"
+                                data-id={o.id}
+                                onclick={handleOppClick}
+                            >
+                                <span class="opp-head">
+                                    <span class={o.toneClass}></span>
+                                    <strong>{o.name}</strong>
+                                    <span class="opp-amount">{o.amount}</span>
+                                    <span class="opp-chevron">&#8250;</span>
+                                </span>
+                                <div class="opp-track">
+                                    <span
+                                        class="opp-fill"
+                                        data-bar
+                                        data-width={o.barWidthStr}
+                                    ></span>
+                                </div>
+                                <span class="opp-meta">
+                                    <em>{o.stage} · cierre {o.close}</em>
+                                    <em>{o.meta}</em>
+                                </span>
+                            </li>
+                        </template>
+                    </ul>
+                </section>
+            </template>
+
+            <!-- ===== Línea de tiempo ===== -->
+            <template if:true={showTimeline}>
+                <section class="widget widget-wide">
+                    <div class="widget-head">
+                        <h2>Historia de la relación</h2>
+                        <span class="widget-hint">Desde julio de 2023</span>
+                    </div>
+                    <ol class="tl">
+                        <template for:each={data.timeline} for:item="t">
+                            <li key={t.id} class={t.itemClass}>
+                                <span class="tl-dot"></span>
+                                <span class="tl-date">{t.date}</span>
+                                <span class="tl-body">
+                                    <strong>{t.title}</strong>
+                                    <em>{t.detail}</em>
+                                </span>
+                            </li>
+                        </template>
+                    </ol>
+                </section>
+            </template>
+        </div>
+
+        <footer class="brief-footer">
+            Panel de demostración · cifras simuladas cuadradas con los registros de {data.header.name}
+        </footer>
+
+        <!-- ===== Ficha de una oportunidad ===== -->
+        <template if:true={oppDetail}>
+            <section class="od-backdrop" onclick={handleCloseOpp}>
+                <div class="od-modal" onclick={handleModalClick} role="dialog" aria-modal="true">
+                    <header class="od-head" style={oppDetail.headStyle}>
+                        <div class="od-head-titles">
+                            <p class="od-eyebrow">Oportunidad</p>
+                            <h2 class="od-title">{oppDetail.name}</h2>
+                            <p class="od-sub">
+                                {oppDetail.stage} · {oppDetail.amount} · cierre {oppDetail.close}
+                            </p>
+                        </div>
+                        <button
+                            class="od-close"
+                            type="button"
+                            title="Cerrar"
+                            onclick={handleCloseOpp}
+                        >
+                            &#10005;
+                        </button>
+                    </header>
+
+                    <div class="od-body">
+                        <p class="od-headline">{oppDetail.headline}</p>
+
+                        <div class="od-grid">
+                            <template for:each={oppDetail.kpis} for:item="k">
+                                <div key={k.id} class={k.tileClass}>
+                                    <p class="od-tile-label">{k.label}</p>
+                                    <p class="od-tile-value">{k.value}</p>
+                                    <template if:true={k.hasFoot}>
+                                        <p class="od-tile-foot">{k.foot}</p>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+
+                        <p class="od-insight">{oppDetail.insight}</p>
+
+                        <ul class="od-facts">
+                            <li>
+                                <span class="od-fact-label">Próxima acción</span>
+                                <span class="od-fact-value">{oppDetail.nextAction}</span>
+                            </li>
+                            <li>
+                                <span class="od-fact-label">Contacto clave</span>
+                                <span class="od-fact-value">{oppDetail.contact}</span>
+                            </li>
+                            <li>
+                                <span class="od-fact-label">Bloqueante</span>
+                                <span class="od-fact-value">{oppDetail.blocker}</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <footer class="od-foot">
+                        <lightning-button
+                            variant="neutral"
+                            label="Cerrar"
+                            onclick={handleCloseOpp}
+                        ></lightning-button>
+                        <lightning-button
+                            variant="brand"
+                            label="Abrir la oportunidad"
+                            icon-name="utility:forward"
+                            icon-position="right"
+                            data-record-id={oppDetail.recordId}
+                            onclick={handleOpenOpportunity}
+                        ></lightning-button>
+                    </footer>
+                </div>
+            </section>
+        </template>
+    </div>
+</template>

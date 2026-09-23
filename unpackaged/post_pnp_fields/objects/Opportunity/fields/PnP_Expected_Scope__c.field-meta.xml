@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PnP_Expected_Scope__c</fullName>
+    <inlineHelpText>Membresía y servicios que se prevé incluir en la propuesta.</inlineHelpText>
+    <label>Alcance Previsto</label>
+    <length>1000</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

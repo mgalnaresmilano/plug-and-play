@@ -1,0 +1,19 @@
+DisplayUrl,Name,StockKeepingUnit
+/resource/PnP_ADDON_EVENT,Add-on Event,PNP-ADDON-EVENT
+/resource/PnP_ADDON_WORKSHOP,Add-on Workshop,PNP-ADDON-WORKSHOP
+/resource/PnP_ANCHOR,Anchor,PNP-ANCHOR
+/resource/PnP_CPC,Custom Program Creation,PNP-CPC
+/resource/PnP_ECOSYSTEM,Ecosystem,PNP-ECOSYSTEM
+/resource/PnP_LARGE_CUSTOM,Large Custom Membership,PNP-LARGE-CUSTOM
+/resource/PnP_SVC_CONTENT,Written Content & Video Production,PNP-SVC-CONTENT
+/resource/PnP_SVC_DEALFLOW,Dealflow,PNP-SVC-DEALFLOW
+/resource/PnP_SVC_EMAIL,Email Promotion & Support,PNP-SVC-EMAIL
+/resource/PnP_SVC_EVTDESIGN,Event Design & Branding Materials,PNP-SVC-EVTDESIGN
+/resource/PnP_SVC_EVTPAGE,Event Page Creation,PNP-SVC-EVTPAGE
+/resource/PnP_SVC_EXPO,Expo,PNP-SVC-EXPO
+/resource/PnP_SVC_MKTG8H,General Marketing Support - 8h,PNP-SVC-MKTG8H
+/resource/PnP_SVC_PLAYBOOK,Playbook Access,PNP-SVC-PLAYBOOK
+/resource/PnP_SVC_PR,Press Release & Media Distribution,PNP-SVC-PR
+/resource/PnP_SVC_REPORT,Report Design Support,PNP-SVC-REPORT
+/resource/PnP_SVC_RESEARCH,General Market Research & Industry Analysis,PNP-SVC-RESEARCH
+/resource/PnP_SVC_SOCIAL,Social Media Posts,PNP-SVC-SOCIAL

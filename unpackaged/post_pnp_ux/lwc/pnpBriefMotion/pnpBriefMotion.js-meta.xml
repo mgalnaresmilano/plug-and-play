@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <isExposed>false</isExposed>
+    <masterLabel>Plug &amp; Play Brief Motion</masterLabel>
+    <description>Módulo de servicio con el motor de contadores y barras animadas de los paneles de demo. No expuesto: lo consumen pnpAccountBrief y pnpOpportunityBrief.</description>
+</LightningComponentBundle>

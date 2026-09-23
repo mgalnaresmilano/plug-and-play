@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PnP_Innovation_Committee_Date__c</fullName>
+    <inlineHelpText>Fecha en la que el comité de innovación del cliente revisa la propuesta.</inlineHelpText>
+    <label>Comité de Innovación</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Date</type>
+</CustomField>

@@ -1,0 +1,55 @@
+$$Product2.StockKeepingUnit$ProductSellingModel.Name$CurrencyIsoCode,CurrencyIsoCode,IsActive,IsDerived,Name,Pricebook2.$$Name$IsStandard,Product2.StockKeepingUnit,ProductSellingModel.$$Name$SellingModelType,UnitPrice
+PNP-ECOSYSTEM;Term Annual;USD,USD,true,false,Ecosystem,Standard Price Book;true,PNP-ECOSYSTEM,Term Annual;TermDefined,200000
+PNP-ECOSYSTEM;Term Annual;EUR,EUR,true,false,Ecosystem,Standard Price Book;true,PNP-ECOSYSTEM,Term Annual;TermDefined,176000
+PNP-ECOSYSTEM;Term Annual;JPY,JPY,true,false,Ecosystem,Standard Price Book;true,PNP-ECOSYSTEM,Term Annual;TermDefined,32600000
+PNP-ANCHOR;Term Annual;USD,USD,true,false,Anchor,Standard Price Book;true,PNP-ANCHOR,Term Annual;TermDefined,350000
+PNP-ANCHOR;Term Annual;EUR,EUR,true,false,Anchor,Standard Price Book;true,PNP-ANCHOR,Term Annual;TermDefined,308000
+PNP-ANCHOR;Term Annual;JPY,JPY,true,false,Anchor,Standard Price Book;true,PNP-ANCHOR,Term Annual;TermDefined,57050000
+PNP-LARGE-CUSTOM;Term Annual;USD,USD,true,false,Large Custom Membership,Standard Price Book;true,PNP-LARGE-CUSTOM,Term Annual;TermDefined,800000
+PNP-LARGE-CUSTOM;Term Annual;EUR,EUR,true,false,Large Custom Membership,Standard Price Book;true,PNP-LARGE-CUSTOM,Term Annual;TermDefined,704000
+PNP-LARGE-CUSTOM;Term Annual;JPY,JPY,true,false,Large Custom Membership,Standard Price Book;true,PNP-LARGE-CUSTOM,Term Annual;TermDefined,130400000
+PNP-SVC-EXPO;Term Annual;USD,USD,true,false,Expo,Standard Price Book;true,PNP-SVC-EXPO,Term Annual;TermDefined,40000
+PNP-SVC-EXPO;Term Annual;EUR,EUR,true,false,Expo,Standard Price Book;true,PNP-SVC-EXPO,Term Annual;TermDefined,35200
+PNP-SVC-EXPO;Term Annual;JPY,JPY,true,false,Expo,Standard Price Book;true,PNP-SVC-EXPO,Term Annual;TermDefined,6520000
+PNP-SVC-DEALFLOW;Term Annual;USD,USD,true,false,Dealflow,Standard Price Book;true,PNP-SVC-DEALFLOW,Term Annual;TermDefined,25000
+PNP-SVC-DEALFLOW;Term Annual;EUR,EUR,true,false,Dealflow,Standard Price Book;true,PNP-SVC-DEALFLOW,Term Annual;TermDefined,22000
+PNP-SVC-DEALFLOW;Term Annual;JPY,JPY,true,false,Dealflow,Standard Price Book;true,PNP-SVC-DEALFLOW,Term Annual;TermDefined,4075000
+PNP-SVC-PLAYBOOK;Term Annual;USD,USD,true,false,Playbook Access,Standard Price Book;true,PNP-SVC-PLAYBOOK,Term Annual;TermDefined,30000
+PNP-SVC-PLAYBOOK;Term Annual;EUR,EUR,true,false,Playbook Access,Standard Price Book;true,PNP-SVC-PLAYBOOK,Term Annual;TermDefined,26400
+PNP-SVC-PLAYBOOK;Term Annual;JPY,JPY,true,false,Playbook Access,Standard Price Book;true,PNP-SVC-PLAYBOOK,Term Annual;TermDefined,4890000
+PNP-SVC-RESEARCH;Term Annual;USD,USD,true,false,General Market Research & Industry Analysis,Standard Price Book;true,PNP-SVC-RESEARCH,Term Annual;TermDefined,50000
+PNP-SVC-RESEARCH;Term Annual;EUR,EUR,true,false,General Market Research & Industry Analysis,Standard Price Book;true,PNP-SVC-RESEARCH,Term Annual;TermDefined,44000
+PNP-SVC-RESEARCH;Term Annual;JPY,JPY,true,false,General Market Research & Industry Analysis,Standard Price Book;true,PNP-SVC-RESEARCH,Term Annual;TermDefined,8150000
+PNP-SVC-EMAIL;Term Annual;USD,USD,true,false,Email Promotion & Support,Standard Price Book;true,PNP-SVC-EMAIL,Term Annual;TermDefined,15000
+PNP-SVC-EMAIL;Term Annual;EUR,EUR,true,false,Email Promotion & Support,Standard Price Book;true,PNP-SVC-EMAIL,Term Annual;TermDefined,13200
+PNP-SVC-EMAIL;Term Annual;JPY,JPY,true,false,Email Promotion & Support,Standard Price Book;true,PNP-SVC-EMAIL,Term Annual;TermDefined,2445000
+PNP-SVC-EVTDESIGN;Term Annual;USD,USD,true,false,Event Design & Branding Materials,Standard Price Book;true,PNP-SVC-EVTDESIGN,Term Annual;TermDefined,20000
+PNP-SVC-EVTDESIGN;Term Annual;EUR,EUR,true,false,Event Design & Branding Materials,Standard Price Book;true,PNP-SVC-EVTDESIGN,Term Annual;TermDefined,17600
+PNP-SVC-EVTDESIGN;Term Annual;JPY,JPY,true,false,Event Design & Branding Materials,Standard Price Book;true,PNP-SVC-EVTDESIGN,Term Annual;TermDefined,3260000
+PNP-SVC-EVTPAGE;Term Annual;USD,USD,true,false,Event Page Creation,Standard Price Book;true,PNP-SVC-EVTPAGE,Term Annual;TermDefined,10000
+PNP-SVC-EVTPAGE;Term Annual;EUR,EUR,true,false,Event Page Creation,Standard Price Book;true,PNP-SVC-EVTPAGE,Term Annual;TermDefined,8800
+PNP-SVC-EVTPAGE;Term Annual;JPY,JPY,true,false,Event Page Creation,Standard Price Book;true,PNP-SVC-EVTPAGE,Term Annual;TermDefined,1630000
+PNP-SVC-PR;Term Annual;USD,USD,true,false,Press Release & Media Distribution,Standard Price Book;true,PNP-SVC-PR,Term Annual;TermDefined,20000
+PNP-SVC-PR;Term Annual;EUR,EUR,true,false,Press Release & Media Distribution,Standard Price Book;true,PNP-SVC-PR,Term Annual;TermDefined,17600
+PNP-SVC-PR;Term Annual;JPY,JPY,true,false,Press Release & Media Distribution,Standard Price Book;true,PNP-SVC-PR,Term Annual;TermDefined,3260000
+PNP-SVC-SOCIAL;Term Annual;USD,USD,true,false,Social Media Posts,Standard Price Book;true,PNP-SVC-SOCIAL,Term Annual;TermDefined,15000
+PNP-SVC-SOCIAL;Term Annual;EUR,EUR,true,false,Social Media Posts,Standard Price Book;true,PNP-SVC-SOCIAL,Term Annual;TermDefined,13200
+PNP-SVC-SOCIAL;Term Annual;JPY,JPY,true,false,Social Media Posts,Standard Price Book;true,PNP-SVC-SOCIAL,Term Annual;TermDefined,2445000
+PNP-SVC-REPORT;Term Annual;USD,USD,true,false,Report Design Support,Standard Price Book;true,PNP-SVC-REPORT,Term Annual;TermDefined,15000
+PNP-SVC-REPORT;Term Annual;EUR,EUR,true,false,Report Design Support,Standard Price Book;true,PNP-SVC-REPORT,Term Annual;TermDefined,13200
+PNP-SVC-REPORT;Term Annual;JPY,JPY,true,false,Report Design Support,Standard Price Book;true,PNP-SVC-REPORT,Term Annual;TermDefined,2445000
+PNP-SVC-CONTENT;Term Annual;USD,USD,true,false,Written Content & Video Production,Standard Price Book;true,PNP-SVC-CONTENT,Term Annual;TermDefined,25000
+PNP-SVC-CONTENT;Term Annual;EUR,EUR,true,false,Written Content & Video Production,Standard Price Book;true,PNP-SVC-CONTENT,Term Annual;TermDefined,22000
+PNP-SVC-CONTENT;Term Annual;JPY,JPY,true,false,Written Content & Video Production,Standard Price Book;true,PNP-SVC-CONTENT,Term Annual;TermDefined,4075000
+PNP-SVC-MKTG8H;Term Annual;USD,USD,true,false,General Marketing Support - 8h,Standard Price Book;true,PNP-SVC-MKTG8H,Term Annual;TermDefined,8000
+PNP-SVC-MKTG8H;Term Annual;EUR,EUR,true,false,General Marketing Support - 8h,Standard Price Book;true,PNP-SVC-MKTG8H,Term Annual;TermDefined,7040
+PNP-SVC-MKTG8H;Term Annual;JPY,JPY,true,false,General Marketing Support - 8h,Standard Price Book;true,PNP-SVC-MKTG8H,Term Annual;TermDefined,1304000
+PNP-ADDON-WORKSHOP;One-Time;USD,USD,true,false,Add-on Workshop,Standard Price Book;true,PNP-ADDON-WORKSHOP,One-Time;OneTime,40000
+PNP-ADDON-WORKSHOP;One-Time;EUR,EUR,true,false,Add-on Workshop,Standard Price Book;true,PNP-ADDON-WORKSHOP,One-Time;OneTime,35200
+PNP-ADDON-WORKSHOP;One-Time;JPY,JPY,true,false,Add-on Workshop,Standard Price Book;true,PNP-ADDON-WORKSHOP,One-Time;OneTime,6520000
+PNP-ADDON-EVENT;One-Time;USD,USD,true,false,Add-on Event,Standard Price Book;true,PNP-ADDON-EVENT,One-Time;OneTime,40000
+PNP-ADDON-EVENT;One-Time;EUR,EUR,true,false,Add-on Event,Standard Price Book;true,PNP-ADDON-EVENT,One-Time;OneTime,35200
+PNP-ADDON-EVENT;One-Time;JPY,JPY,true,false,Add-on Event,Standard Price Book;true,PNP-ADDON-EVENT,One-Time;OneTime,6520000
+PNP-CPC;One-Time;USD,USD,true,false,Custom Program Creation,Standard Price Book;true,PNP-CPC,One-Time;OneTime,1500000
+PNP-CPC;One-Time;EUR,EUR,true,false,Custom Program Creation,Standard Price Book;true,PNP-CPC,One-Time;OneTime,1320000
+PNP-CPC;One-Time;JPY,JPY,true,false,Custom Program Creation,Standard Price Book;true,PNP-CPC,One-Time;OneTime,244500000

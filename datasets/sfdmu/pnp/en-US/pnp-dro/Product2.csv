@@ -1,0 +1,22 @@
+CustomDecompositionScope,DecompositionScope,FulfillmentQtyCalcMethod,Name,StockKeepingUnit
+,OrderLineItem,,Add-on Event,PNP-ADDON-EVENT
+,OrderLineItem,,Add-on Workshop,PNP-ADDON-WORKSHOP
+,OrderLineItem,,Anchor,PNP-ANCHOR
+,OrderLineItem,,Custom Program Creation,PNP-CPC
+,Account,,Program Delivery Service,PNP-DRO-DELIVERY
+,Account,AlwaysOne,Finance & Invoicing Service,PNP-DRO-FINANCE
+,Account,AlwaysOne,Member Onboarding Service,PNP-DRO-ONBOARD
+,Bundle,,Ecosystem,PNP-ECOSYSTEM
+,OrderLineItem,,Large Custom Membership,PNP-LARGE-CUSTOM
+,OrderLineItem,,Written Content & Video Production,PNP-SVC-CONTENT
+,OrderLineItem,,Dealflow,PNP-SVC-DEALFLOW
+,OrderLineItem,,Email Promotion & Support,PNP-SVC-EMAIL
+,OrderLineItem,,Event Design & Branding Materials,PNP-SVC-EVTDESIGN
+,OrderLineItem,,Event Page Creation,PNP-SVC-EVTPAGE
+,OrderLineItem,,Expo,PNP-SVC-EXPO
+,OrderLineItem,,General Marketing Support - 8h,PNP-SVC-MKTG8H
+,OrderLineItem,,Playbook Access,PNP-SVC-PLAYBOOK
+,OrderLineItem,,Press Release & Media Distribution,PNP-SVC-PR
+,OrderLineItem,,Report Design Support,PNP-SVC-REPORT
+,OrderLineItem,,General Market Research & Industry Analysis,PNP-SVC-RESEARCH
+,OrderLineItem,,Social Media Posts,PNP-SVC-SOCIAL

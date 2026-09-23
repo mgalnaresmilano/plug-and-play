@@ -547,8 +547,15 @@ def discover_products(
     client: SfRestClient,
     sku: Optional[str] = None,
     limit: int = 25,
+    currency: Optional[str] = None,
 ) -> list[Product]:
-    """Return billable products (active PBE on the standard pricebook)."""
+    """Return billable products (active PBE on the standard pricebook).
+
+    On multi-currency orgs a SKU carries one PBE per currency, so pass
+    ``currency`` (the transacting account's ``CurrencyIsoCode``) to keep the
+    result unambiguous. Leave it ``None`` on single-currency orgs, where
+    ``PricebookEntry.CurrencyIsoCode`` does not exist.
+    """
     soql = (
         "SELECT Id, UnitPrice, Product2Id, Product2.Name, "
         "Product2.StockKeepingUnit, ProductSellingModel.SellingModelType, "
@@ -560,6 +567,8 @@ def discover_products(
     )
     if sku:
         soql += f" AND Product2.StockKeepingUnit = '{_sql_escape(sku)}'"
+    if currency:
+        soql += f" AND CurrencyIsoCode = '{_sql_escape(currency)}'"
     soql += f" LIMIT {int(limit)}"
     products: list[Product] = []
     for r in client.query(soql):
@@ -585,6 +594,7 @@ def resolve_product(
     client: SfRestClient,
     sku: str,
     selling_model: Optional[str] = None,
+    currency: Optional[str] = None,
 ) -> Product:
     """Resolve a single billable product by SKU (active PBE on standard PB).
 
@@ -597,7 +607,7 @@ def resolve_product(
     """
     # Query without LIMIT so we can detect ambiguity. Bound generously to
     # protect against runaway SKU/PBE setups; real catalogs see < 5.
-    candidates = discover_products(client, sku=sku, limit=25)
+    candidates = discover_products(client, sku=sku, limit=25, currency=currency)
     if not candidates:
         raise DiscoveryError(
             f"product SKU '{sku}' has no active PricebookEntry on the standard "

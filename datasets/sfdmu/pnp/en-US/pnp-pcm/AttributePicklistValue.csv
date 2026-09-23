@@ -1,0 +1,28 @@
+Abbreviation,Code,DisplayValue,IsDefault,Name,Picklist.Name,Sequence,Status,Value
+,PNP-EVF-INPERSON,In-Person,true,In-Person,PNP Event Format Picklist,1,Active,In-Person
+,PNP-EVF-VIRTUAL,Virtual,false,Virtual,PNP Event Format Picklist,2,Active,Virtual
+,PNP-EVF-HYBRID,Hybrid,false,Hybrid,PNP Event Format Picklist,3,Active,Hybrid
+,PNP-WSH-2,2,true,2,PNP Number of Workshops Picklist,1,Active,2
+,PNP-WSH-4,4,false,4,PNP Number of Workshops Picklist,2,Active,4
+,PNP-WSH-6,6,false,6,PNP Number of Workshops Picklist,3,Active,6
+,PNP-WSH-8,8,false,8,PNP Number of Workshops Picklist,4,Active,8
+,PNP-WSH-10,10,false,10,PNP Number of Workshops Picklist,5,Active,10
+,PNP-MKH-8,8,true,8,PNP Marketing Hours Picklist,1,Active,8
+,PNP-MKH-16,16,false,16,PNP Marketing Hours Picklist,2,Active,16
+,PNP-MKH-24,24,false,24,PNP Marketing Hours Picklist,3,Active,24
+,PNP-MKH-40,40,false,40,PNP Marketing Hours Picklist,4,Active,40
+,PNP-SVCFAM-INNOVATION,Innovation,true,Innovation,PNP Service Family Picklist,1,Active,Innovation
+,PNP-SVCFAM-COMPLEMENTARY,Complementary,false,Complementary,PNP Service Family Picklist,2,Active,Complementary
+,PNP-SVCFAM-EDUCATIONAL,Educational,false,Educational,PNP Service Family Picklist,3,Active,Educational
+,PNP-SVCFAM-MARKETING,Marketing,false,Marketing,PNP Service Family Picklist,4,Active,Marketing
+,PNP-SVCTYPE-EVENT,Event,true,Event,PNP Service Type Picklist,1,Active,Event
+,PNP-SVCTYPE-MEETING,Meeting,false,Meeting,PNP Service Type Picklist,2,Active,Meeting
+,PNP-SVCTYPE-OTHER,Other,false,Other,PNP Service Type Picklist,3,Active,Other
+,PNP-SVCTYPE-REPORT,Report,false,Report,PNP Service Type Picklist,4,Active,Report
+,PNP-SVCTYPE-CRMEMAIL,CRM & Email,false,CRM & Email,PNP Service Type Picklist,5,Active,CRM & Email
+,PNP-SVCTYPE-BRANDDESIGN,Brand Design,false,Brand Design,PNP Service Type Picklist,6,Active,Brand Design
+,PNP-SVCTYPE-WEBSITE,Website,false,Website,PNP Service Type Picklist,7,Active,Website
+,PNP-SVCTYPE-PRCOMMS,PR Comms,false,PR Comms,PNP Service Type Picklist,8,Active,PR Comms
+,PNP-SVCTYPE-SOCIAL,Social Media,false,Social Media,PNP Service Type Picklist,9,Active,Social Media
+,PNP-SVCTYPE-CONTENTVIDEO,Content Video,false,Content Video,PNP Service Type Picklist,10,Active,Content Video
+,PNP-SVCTYPE-GENMKTG,Gen Marketing,false,Gen Marketing,PNP Service Type Picklist,11,Active,Gen Marketing

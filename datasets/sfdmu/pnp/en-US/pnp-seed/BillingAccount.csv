@@ -1,0 +1,4 @@
+Account.Name,BillToContact.Name,CurrencyIsoCode,IsDefaultBillingProfile,InvoiceDocumentTemplate.Name,Name,PaymentTerm.Name,PrimaryBillAddrCity,PrimaryBillAddrCountry,PrimaryBillAddrPostalCode,PrimaryBillAddrState,PrimaryBillAddrStreet,ShouldAttachInvoiceDocToEmail
+S4G,Alex Rivera,USD,true,DefaultInvoiceTemplate,S4G Billing Account,Net 45,Sunnyvale,US,94085,CA,440 N Wolfe Rd,true
+Bosch Murrhardt,Klaus Bauer,EUR,true,DefaultInvoiceTemplate,Bosch Murrhardt Billing Account,Net 45,Murrhardt,DE,71540,,Robert-Bosch-Strasse 1,true
+ACA - Arizona Commerce Authority,Sandra Watson,USD,true,DefaultInvoiceTemplate,ACA Billing Account,Default Payment Term,Phoenix,US,85004,AZ,100 N 7th St,true

@@ -1,0 +1,5 @@
+Code,Description,MaxBundleComponents,MinBundleComponents,Name,ParentGroup.Code,ParentProduct.StockKeepingUnit,Sequence
+PCG-PNP-INNOVATION,Innovation services,,,Innovation,,PNP-ECOSYSTEM,1
+PCG-PNP-COMPLEMENTARY,Complementary services,,,Complementary,,PNP-ECOSYSTEM,2
+PCG-PNP-EDUCATIONAL,Educational services,,,Educational,,PNP-ECOSYSTEM,3
+PCG-PNP-MARKETING,Marketing services,,,Marketing,,PNP-ECOSYSTEM,4

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PnP_Member_Since__c</fullName>
+    <inlineHelpText>Fecha de alta como socio del ecosistema Plug &amp; Play.</inlineHelpText>
+    <label>Socio Desde</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Date</type>
+</CustomField>

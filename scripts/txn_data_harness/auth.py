@@ -90,15 +90,26 @@ def resolve_auth(alias: str) -> tuple[str, str]:
     the token from ``org auth show-access-token``, the instance URL from
     ``org display`` (non-secret).
     """
-    token_result = _run_sf(["org", "auth", "show-access-token", "--target-org", alias])
-    access_token = token_result.get("accessToken") if isinstance(token_result, dict) else None
-    # Some CLI shapes nest under a list/other key; be defensive but explicit.
-    if not access_token and isinstance(token_result, str):
-        access_token = token_result
+    access_token = None
+    try:
+        token_result = _run_sf(["org", "auth", "show-access-token", "--target-org", alias])
+        access_token = token_result.get("accessToken") if isinstance(token_result, dict) else None
+        # Some CLI shapes nest under a list/other key; be defensive but explicit.
+        if not access_token and isinstance(token_result, str):
+            access_token = token_result
+    except SfCliError:
+        # `org auth show-access-token` was added in a later sf release; older CLIs
+        # only expose the token through `org display --verbose`.
+        access_token = None
+
+    if not access_token:
+        verbose = _run_sf(["org", "display", "--target-org", alias, "--verbose"])
+        access_token = verbose.get("accessToken")
+
     if not access_token:
         raise SfCliError(
             f"Could not read an access token for org '{alias}'. "
-            f"Check `sf org auth show-access-token --target-org {alias} --json`."
+            f"Check `sf org display --target-org {alias} --verbose --json`."
         )
 
     display = _run_sf(["org", "display", "--target-org", alias])

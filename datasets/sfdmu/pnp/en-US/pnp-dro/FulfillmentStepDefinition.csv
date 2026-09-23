@@ -1,0 +1,9 @@
+AmendGroup.Name,AssignedTo.Name,CancelledGroup.Name,CustomBaseExecutionDate,CustomFulfillmentScope,DelayOf,DelayUnit,ExecuteOn,FlowDefinitionName,ForcePlanFreezeDuringExecution,IntegrationDefinitionName.DeveloperName,IsSkipBranch,Name,OmniscriptName,PointOfNoReturn,ResumeOnRule.Name,Scope,StepDefinitionGroup.Name,StepType,TaskAllocationType,UsageType
+,__DRO_ASSIGNED_TO_USER__,,,,,,,,Never,,false,Assign Program Manager,,,,Plan,Member Onboarding,ManualTask,,Fulfillment
+,__DRO_ASSIGNED_TO_USER__,,,,,,,,Never,,false,Schedule Kickoff Meeting,,,,Plan,Member Onboarding,Milestone,,Fulfillment
+,__DRO_ASSIGNED_TO_USER__,,,,,,,,Never,,false,Grant Platform Access,,,,Plan,Member Onboarding,ManualTask,,Fulfillment
+,__DRO_ASSIGNED_TO_USER__,,,,,,,,Never,,false,Confirm Service Calendar,,,,LineItem,Program Delivery,ManualTask,,Fulfillment
+,__DRO_ASSIGNED_TO_USER__,,,,,,,,Never,,false,Reserve Expo Slot,,,,LineItem,Program Delivery,ManualTask,,Fulfillment
+,__DRO_ASSIGNED_TO_USER__,,,,,,,,Never,,false,Activate Playbook Access,,,,LineItem,Program Delivery,ManualTask,,Fulfillment
+,__DRO_ASSIGNED_TO_USER__,,,,,,,,Never,,false,Confirm Membership Billing,,,,Plan,Finance & Invoicing,Milestone,,Fulfillment
+,__DRO_ASSIGNED_TO_USER__,,,,,,,,Never,,false,Release Membership Invoice,,,,Plan,Finance & Invoicing,ManualTask,,Fulfillment

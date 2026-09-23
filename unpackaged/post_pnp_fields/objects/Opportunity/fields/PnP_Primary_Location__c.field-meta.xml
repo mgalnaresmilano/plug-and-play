@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PnP_Primary_Location__c</fullName>
+    <inlineHelpText>Centro de innovación Plug &amp; Play que lidera esta oportunidad.</inlineHelpText>
+    <label>Ubicación Principal</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Silicon Valley</fullName>
+                <default>false</default>
+                <label>Silicon Valley</label>
+            </value>
+            <value>
+                <fullName>Sunnyvale</fullName>
+                <default>false</default>
+                <label>Sunnyvale</label>
+            </value>
+            <value>
+                <fullName>Stuttgart</fullName>
+                <default>false</default>
+                <label>Stuttgart</label>
+            </value>
+            <value>
+                <fullName>Munich</fullName>
+                <default>false</default>
+                <label>Munich</label>
+            </value>
+            <value>
+                <fullName>Tokyo</fullName>
+                <default>false</default>
+                <label>Tokyo</label>
+            </value>
+            <value>
+                <fullName>Madrid</fullName>
+                <default>false</default>
+                <label>Madrid</label>
+            </value>
+            <value>
+                <fullName>Abu Dhabi</fullName>
+                <default>false</default>
+                <label>Abu Dhabi</label>
+            </value>
+            <value>
+                <fullName>Cambridge</fullName>
+                <default>false</default>
+                <label>Cambridge</label>
+            </value>
+            <value>
+                <fullName>Singapore</fullName>
+                <default>false</default>
+                <label>Singapore</label>
+            </value>
+            <value>
+                <fullName>Paris</fullName>
+                <default>false</default>
+                <label>Paris</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

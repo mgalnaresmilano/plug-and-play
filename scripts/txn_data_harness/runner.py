@@ -234,7 +234,12 @@ def resolve_spec(client: SfRestClient, ctx: OrgContext, spec: ScenarioSpec) -> R
         account = ctx.default_account()
     products = [
         (
-            resolve_product(client, opt.sku, selling_model=opt.selling_model)
+            resolve_product(
+                client,
+                opt.sku,
+                selling_model=opt.selling_model,
+                currency=account.currency_iso_code,
+            )
             if opt.sku
             else ctx.default_product()
         )

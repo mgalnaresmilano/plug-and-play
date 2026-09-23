@@ -1,0 +1,22 @@
+{
+  "apiVersion": "67.0",
+  "excludeIdsFromCSVFiles": "true",
+  "objectSets": [
+    {
+      "name": "Associate PNP products to existing Billing Policies",
+      "objects": [
+        {
+          "query": "SELECT Name FROM BillingPolicy",
+          "operation": "Readonly",
+          "externalId": "Name"
+        },
+        {
+          "query": "SELECT BillingPolicyId, BillingPolicy.Name, StockKeepingUnit FROM Product2 WHERE StockKeepingUnit LIKE 'PNP-%' ORDER BY StockKeepingUnit ASC",
+          "operation": "Update",
+          "externalId": "StockKeepingUnit"
+        }
+      ]
+    }
+  ],
+  "orgs": []
+}

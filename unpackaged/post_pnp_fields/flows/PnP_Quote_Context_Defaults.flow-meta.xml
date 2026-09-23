@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Que_toca_rellenar</name>
+        <label>Que toca rellenar</label>
+        <locationX>314</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Nada</defaultConnectorLabel>
+        <rules>
+            <name>Alta_del_presupuesto</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Opportunity.Name</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>AI CoE</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.PnP_Membership_Term__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Rellenar_contexto_Plug_Play</targetReference>
+            </connector>
+            <label>Alta del presupuesto</label>
+        </rules>
+        <rules>
+            <name>Descuento_aprobado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Opportunity.Name</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>AI CoE</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Approved</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.PnP_Approval_Date__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Sellar_la_aprobacion</targetReference>
+            </connector>
+            <label>Descuento aprobado</label>
+        </rules>
+    </decisions>
+    <description>Rellena la seccion "Contexto Plug &amp; Play" de un Quote creado desde la oportunidad S4G - AI CoE, para que la escena 04 de la demo no deje campos vacios y la escena 09 (Create Contract) tenga de donde copiar. Al crear el presupuesto escribe duracion, workshops, horas de marketing, formato, kick-off, program manager, aprobador, justificacion del descuento y alcance de la entrega. Cuando el Quote pasa a Approved sella la fecha de aprobacion. Los valores son fijos y estan cuadrados con el guion de la demo: para cambiarlos se editan los inputAssignments de este flow.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Fecha_de_kickoff</name>
+        <dataType>Date</dataType>
+        <expression>TODAY() + 40</expression>
+    </formulas>
+    <interviewLabel>PnP Quote Context Defaults {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>PnP Quote Context Defaults</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Rellenar_contexto_Plug_Play</name>
+        <label>Rellenar contexto Plug and Play</label>
+        <locationX>182</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>Propuesta de renovación de la membresía Ecosystem para el Centro de Excelencia de IA de S4G, configurada desde el catálogo Plug &amp; Play con sus servicios componentes. El precio lo gobierna Salesforce Pricing y el descuento aplicado entra en la matriz de aprobación.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PnP_Delivery_Scope__c</field>
+            <value>
+                <stringValue>Membresía Ecosystem de 12 meses con 6 workshops y 24 horas de soporte de marketing, según la configuración validada en el configurador. Incluye además: informe de investigación de mercado e industria con periodicidad semestral, presencia y stand en el Expo anual, acceso nominal al Playbook para 5 usuarios de S4G, y diseño y materiales de marca del evento de lanzamiento, presencial en Madrid. Fuera de alcance: producción audiovisual, horas adicionales de POC y programa a medida, que se cotizan como add-on al precio de lista vigente. Plug &amp; Play asigna Program Manager en los 10 días hábiles siguientes a la firma.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PnP_Discount_Approver__c</field>
+            <value>
+                <stringValue>Marta Ibáñez - Sales Manager, Plug &amp; Play</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PnP_Discount_Rationale__c</field>
+            <value>
+                <stringValue>Descuento de línea sobre la membresía Ecosystem por encima del umbral del 10%, lo que lo sitúa en el nivel 1 de la matriz de aprobación y lo deja en manos del Sales Manager. Contrapartidas acordadas con S4G: compromiso de 12 meses con preferencia de renovación para 2027, autorización para publicar el caso de éxito del Centro de Excelencia y participación de Elena Ferrer como ponente en el Expo anual. Los servicios de apoyo (investigación de mercado, Playbook, Expo y materiales de marca) se mantienen a precio de lista, de modo que el descuento efectivo sobre el total de la propuesta queda por debajo del 10%.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PnP_Event_Format__c</field>
+            <value>
+                <stringValue>Presencial</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PnP_Kickoff_Date__c</field>
+            <value>
+                <elementReference>Fecha_de_kickoff</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PnP_Marketing_Hours__c</field>
+            <value>
+                <numberValue>24.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PnP_Membership_Term__c</field>
+            <value>
+                <stringValue>12 meses</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PnP_Program_Manager__c</field>
+            <value>
+                <stringValue>Diego Salas - Program Manager, Plug &amp; Play Silicon Valley</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PnP_Workshops_Included__c</field>
+            <value>
+                <numberValue>6.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Sellar_la_aprobacion</name>
+        <label>Sellar la aprobacion</label>
+        <locationX>446</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>PnP_Approval_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PnP_Discount_Approver__c</field>
+            <value>
+                <stringValue>Marta Ibáñez - Sales Manager, Plug &amp; Play</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>314</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Que_toca_rellenar</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>OpportunityId</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Quote</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,6 @@
+AttributeCategory.Code,AttributeDefinition.Code,AttributeNameOverride,DefaultValue,Description,DisplayType,HelpText,IsHidden,IsPriceImpacting,IsReadOnly,IsRequired,MaximumCharacterCount,MaximumValue,MinimumCharacterCount,MinimumValue,Name,ProductClassification.Code,Sequence,Status,StepValue,UnitOfMeasure.UnitCode,ValueDescription
+AC-PNP-CONFIG,ATTR-PNP-WORKSHOPS,Number of Workshops,2,,,,false,false,false,false,,,,,PNP Number of Workshops,PC-PNP-MEMBERSHIP,1,Active,,,
+AC-PNP-CONFIG,ATTR-PNP-MKTGHOURS,Marketing Hours,8,,,,false,false,false,false,,,,,PNP Marketing Hours,PC-PNP-MEMBERSHIP,2,Active,,,
+AC-PNP-CONFIG,ATTR-PNP-EVENTFORMAT,Event Format,In-Person,,,,false,false,false,false,,,,,PNP Event Format,PC-PNP-MEMBERSHIP,3,Active,,,
+AC-PNP-SVCMETA,ATTR-PNP-SVCFAMILY,Service Family,,,,,false,false,false,false,,,,,PNP Service Family,PC-PNP-SERVICE,1,Active,,,
+AC-PNP-SVCMETA,ATTR-PNP-SVCTYPE,Service Type,,,,,false,false,false,false,,,,,PNP Service Type,PC-PNP-SERVICE,2,Active,,,

@@ -1,0 +1,4 @@
+Action,FulfillmentProcess.Name,FulfillmentStepDefnGroup.Name,Name,Product.StockKeepingUnit,ProductClassification.Name,SourceClassIdentifier,SourceIdentifier,Type
+Add;Amend;Renew;No Change;Cancel,,Member Onboarding,Ecosystem to Member Onboarding Steps,PNP-DRO-ONBOARD,,,,
+Add;Amend;Renew;No Change;Cancel,,Program Delivery,Ecosystem to Program Delivery Steps,PNP-DRO-DELIVERY,,,,
+Add;Amend;Renew;No Change;Cancel,,Finance & Invoicing,Ecosystem to Finance Steps,PNP-DRO-FINANCE,,,,

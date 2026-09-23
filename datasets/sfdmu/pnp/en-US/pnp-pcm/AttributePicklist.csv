@@ -1,0 +1,6 @@
+DataType,Description,Name,Code,Status,UnitOfMeasure.UnitCode
+Text,,PNP Event Format Picklist,PNP Event Format Picklist,Active,
+Text,,PNP Number of Workshops Picklist,PNP Number of Workshops Picklist,Active,
+Text,,PNP Marketing Hours Picklist,PNP Marketing Hours Picklist,Active,
+Text,,PNP Service Family Picklist,PNP Service Family Picklist,Active,
+Text,,PNP Service Type Picklist,PNP Service Type Picklist,Active,

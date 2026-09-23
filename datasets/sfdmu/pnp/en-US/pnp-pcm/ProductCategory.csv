@@ -1,0 +1,6 @@
+Catalog.Code,Code,Description,IsNavigational,Name,ParentCategory.Code,SortOrder
+CAT-PNP-MEMBERSHIPS,PC-PNP-CORPMEM,Corporate memberships,true,Corporate Memberships,,1
+CAT-PNP-MEMBERSHIPS,PC-PNP-CUSTOMPROG,Custom innovation programs,true,Custom Programs,,2
+CAT-PNP-SERVICES,PC-PNP-OPENINNOV,Open innovation services,true,Open Innovation Services,,1
+CAT-PNP-SERVICES,PC-PNP-SVCBUNDLE,Packaged service bundles,true,Service Bundles,,2
+CAT-PNP-SERVICES,PC-PNP-ADDONS,Add-on services,true,Add-on Services,,3

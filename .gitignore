@@ -174,3 +174,8 @@ scripts/build_harness/tui/settings.local.json
 # these AiEvaluationDefinition metadata files into the default package dir on
 # each run (force-overwritten); they should never be committed.
 force-app/main/default/aiEvaluationDefinitions/
+
+# Written by `cci task run provision_pnp_clm_clauses`. Holds the Salesforce ids
+# of the Plug & Play clauses, so it is specific to the org it was generated
+# against and regenerating it is the whole point of running the task.
+build/

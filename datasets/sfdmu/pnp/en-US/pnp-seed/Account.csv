@@ -1,0 +1,4 @@
+BillingCity,BillingCountry,BillingPostalCode,BillingState,BillingStreet,CurrencyIsoCode,Description,Industry,Name,NumberOfEmployees,Phone,Type,Website
+Sunnyvale,US,94085,CA,440 N Wolfe Rd,USD,Enterprise & AI innovation partner headquartered in Silicon Valley.,Technology,S4G,900,+1 (408) 555-0110,Customer,https://www.s4g.example.com
+Murrhardt,DE,71540,,Robert-Bosch-Strasse 1,EUR,Mobility and manufacturing group evaluating a corporate innovation membership.,Manufacturing,Bosch Murrhardt,4200,+49 7192 900000,Customer,https://www.bosch.example.de
+Phoenix,US,85004,AZ,100 N 7th St,USD,Arizona state economic development authority running an innovation program RFP.,Government,ACA - Arizona Commerce Authority,300,+1 (602) 555-0130,Prospect,https://www.azcommerce.example.gov

@@ -1,0 +1,19 @@
+$$Product2.StockKeepingUnit$ProductSellingModel.Name$ProductSellingModel.SellingModelType,IsDefault,Product2.StockKeepingUnit,ProductSellingModel.$$Name$SellingModelType,ProrationPolicy.Name
+PNP-ECOSYSTEM;Term Annual;TermDefined,true,PNP-ECOSYSTEM,Term Annual;TermDefined,Default Proration Policy
+PNP-ANCHOR;Term Annual;TermDefined,true,PNP-ANCHOR,Term Annual;TermDefined,Default Proration Policy
+PNP-LARGE-CUSTOM;Term Annual;TermDefined,true,PNP-LARGE-CUSTOM,Term Annual;TermDefined,Default Proration Policy
+PNP-SVC-EXPO;Term Annual;TermDefined,true,PNP-SVC-EXPO,Term Annual;TermDefined,Default Proration Policy
+PNP-SVC-DEALFLOW;Term Annual;TermDefined,true,PNP-SVC-DEALFLOW,Term Annual;TermDefined,Default Proration Policy
+PNP-SVC-PLAYBOOK;Term Annual;TermDefined,true,PNP-SVC-PLAYBOOK,Term Annual;TermDefined,Default Proration Policy
+PNP-SVC-RESEARCH;Term Annual;TermDefined,true,PNP-SVC-RESEARCH,Term Annual;TermDefined,Default Proration Policy
+PNP-SVC-EMAIL;Term Annual;TermDefined,true,PNP-SVC-EMAIL,Term Annual;TermDefined,Default Proration Policy
+PNP-SVC-EVTDESIGN;Term Annual;TermDefined,true,PNP-SVC-EVTDESIGN,Term Annual;TermDefined,Default Proration Policy
+PNP-SVC-EVTPAGE;Term Annual;TermDefined,true,PNP-SVC-EVTPAGE,Term Annual;TermDefined,Default Proration Policy
+PNP-SVC-PR;Term Annual;TermDefined,true,PNP-SVC-PR,Term Annual;TermDefined,Default Proration Policy
+PNP-SVC-SOCIAL;Term Annual;TermDefined,true,PNP-SVC-SOCIAL,Term Annual;TermDefined,Default Proration Policy
+PNP-SVC-REPORT;Term Annual;TermDefined,true,PNP-SVC-REPORT,Term Annual;TermDefined,Default Proration Policy
+PNP-SVC-CONTENT;Term Annual;TermDefined,true,PNP-SVC-CONTENT,Term Annual;TermDefined,Default Proration Policy
+PNP-SVC-MKTG8H;Term Annual;TermDefined,true,PNP-SVC-MKTG8H,Term Annual;TermDefined,Default Proration Policy
+PNP-ADDON-WORKSHOP;One-Time;OneTime,true,PNP-ADDON-WORKSHOP,One-Time;OneTime,
+PNP-ADDON-EVENT;One-Time;OneTime,true,PNP-ADDON-EVENT,One-Time;OneTime,
+PNP-CPC;One-Time;OneTime,true,PNP-CPC,One-Time;OneTime,

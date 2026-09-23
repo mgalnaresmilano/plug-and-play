@@ -1,0 +1,6 @@
+Code,DataType,DefaultHelpText,DefaultValue,Description,DeveloperName,IsActive,IsRequired,Label,Name,Picklist.Name,SourceSystemIdentifier,UnitOfMeasure.UnitCode,ValueDescription
+ATTR-PNP-WORKSHOPS,Picklist,,2,Number of workshops included in the membership. Text picklist (not Number) so it can drive attribute-based pricing,Number_of_Workshops,true,false,Number of Workshops,Number of Workshops,PNP Number of Workshops Picklist,,,
+ATTR-PNP-MKTGHOURS,Picklist,,8,Marketing support hours included. Text picklist (not Number) so it can drive attribute-based pricing,Marketing_Hours,true,false,Marketing Hours,Marketing Hours,PNP Marketing Hours Picklist,,,
+ATTR-PNP-EVENTFORMAT,Picklist,,In-Person,Delivery format of the flagship event,Event_Format,true,false,Event Format,Event Format,PNP Event Format Picklist,,,
+ATTR-PNP-SVCFAMILY,Picklist,,,Service family for catalog analytics,Service_Family,true,false,Service Family,Service Family,PNP Service Family Picklist,,,
+ATTR-PNP-SVCTYPE,Picklist,,,Service type for catalog analytics,Service_Type,true,false,Service Type,Service Type,PNP Service Type Picklist,,,

@@ -3,7 +3,7 @@
 > **Auto-generated** by `scripts/ai/generate_cci_reference.py` from `cumulusci.yml`.  
 > Do not edit manually — re-run the script after changing `cumulusci.yml`.
 
-**274 tasks** across **10 groups**.
+**288 tasks** across **10 groups**.
 
 ---
 
@@ -1050,7 +1050,7 @@
 
 ## Revenue Lifecycle Management
 
-*165 task(s)*
+*177 task(s)*
 
 ### `activate_agents`
 
@@ -1842,6 +1842,18 @@
 
 ---
 
+### `deploy_pnp_clm`
+
+**Description:** Deploy the Plug & Play contract automation from unpackaged/post_pnp_clm: 14 Contract fields (source quote, opportunity, membership term, contract value, workshops, marketing hours, event format, kickoff, renewal date, program manager, executive sponsor, discount approver, discount rationale, business case), the "Contract Layout" page layout carrying the "Contexto Plug & Play" section, the PnP_ContractFromQuote and PnP_ContractSignedOrchestrator Apex classes, the PnP_Contract_From_Quote and PnP_Contract_Signed_Automation record-triggered flows and the PnP_CLM_Demo permission set. Also ships the PlugAndPlay_Contract_Template document template (Microsoft 365 Word, Contract Lifecycle Management usage type). PnP_Contract_Signed_Automation drives the revenue chain when the contract reaches Signed (order, activation, DRO decomposition, assets, billing schedules and native invoice), so it needs insert_pnp_dro_data to have loaded the decomposition rules first. The layout is the standard "Contract Layout", not "RLM Contract Layout": that is the one ProfileLayout assigns to the ContractLifecycleManagement record type, so it is what a CLM contract actually renders. Deploy with --test-level NoTestRun. Run provision_pnp_clm_clauses BEFORE this task and provision_pnp_clm_template_clauses after it.
+
+**Class:** `cumulusci.tasks.salesforce.Deploy`
+
+**Options:**
+
+- `path`: `unpackaged/post_pnp_clm`
+
+---
+
 ### `deploy_post_billing_portal`
 
 **Description:** Deploy Billing Portal site metadata (experiences, themes, etc.) from unpackaged/post_billing_portal. Run when billing_portal_deploy is true after create_billing_portal.
@@ -2377,6 +2389,18 @@
 
 ---
 
+### `import_pnp_ecosystem_constraints`
+
+**Description:** Import the PlugAndPlayEcosystem CML constraint model: creates the ExpressionSet (UsageType Constraint), its ExpressionSetConstraintObj associations to the Ecosystem bundle Product2 and ProductRelatedComponent records, and uploads the ConstraintModel blob. Requires insert_pnp_pcm_data to have run first.
+
+**Class:** `tasks.rlm_cml.ImportCML`
+
+**Options:**
+
+- `data_dir`: `datasets/constraints/pnp/PlugAndPlayEcosystem`
+
+---
+
 ### `insert_billing_data`
 
 **Description:** Insert QuantumBit Billing Data
@@ -2410,6 +2434,79 @@
 **Options:**
 
 - `pathtoexportjson`: `datasets/sfdmu/qb/en-US/qb-clm`
+
+---
+
+### `insert_pnp_billing_data`
+
+**Description:** Associate Plug & Play Product2 records to existing Billing Policies: PNP products to Billing Policy - Advance and PNP-CPC to Milestone Billing Policy - Software (enables the milestone-based invoicing thread). Update-only on Product2 by StockKeepingUnit.
+
+**Class:** `tasks.rlm_sfdmu.LoadSFDMUData`
+
+**Options:**
+
+- `pathtoexportjson`: `datasets/sfdmu/pnp/en-US/pnp-billing`
+
+---
+
+### `insert_pnp_dro_data`
+
+**Description:** Insert Plug & Play DRO configuration: sets DecompositionScope on the PNP products (Ecosystem as Bundle, services as OrderLineItem), and creates the decomposition rules that route each sold service to the PNP-DRO-ONBOARD, PNP-DRO-DELIVERY and PNP-DRO-FINANCE fulfillment services, plus their FulfillmentStepDefinitionGroup, FulfillmentStepDefinition, FulfillmentStepDependencyDef, ProductFulfillmentScenario and FulfillmentWorkspace records. Requires insert_pnp_pcm_data (the PNP-DRO-* products are created there). AssignedTo is resolved from the target org user.
+
+**Class:** `tasks.rlm_sfdmu.LoadSFDMUData`
+
+**Options:**
+
+- `pathtoexportjson`: `datasets/sfdmu/pnp/en-US/pnp-dro`
+- `dynamic_assigned_to_user`: `True`
+
+---
+
+### `insert_pnp_pcm_data`
+
+**Description:** Insert Plug & Play product catalog (PCM): AttributePicklist/Value, AttributeDefinition, AttributeCategory(Attribute), Product2, ProductSellingModel(Option), ProrationPolicy, ProductRelationshipType, ProductComponentGroup, ProductRelatedComponent, ProductAttributeDefinition, ProductCatalog, ProductCategory and ProductCategoryProduct for the PNP-* catalog (Ecosystem bundle + services + add-ons + Custom Program Creation).
+
+**Class:** `tasks.rlm_sfdmu.LoadSFDMUData`
+
+**Options:**
+
+- `pathtoexportjson`: `datasets/sfdmu/pnp/en-US/pnp-pcm`
+
+---
+
+### `insert_pnp_pricing_data`
+
+**Description:** Insert Plug & Play pricing: PricebookEntry (USD/EUR/JPY) on the Standard Price Book and PriceAdjustmentTier volume discount tiers (10/15/25%) for the Ecosystem bundle, referencing the existing Standard Price Adjustment Tier schedule.
+
+**Class:** `tasks.rlm_sfdmu.LoadSFDMUData`
+
+**Options:**
+
+- `pathtoexportjson`: `datasets/sfdmu/pnp/en-US/pnp-pricing`
+
+---
+
+### `insert_pnp_product_image_data`
+
+**Description:** Update Product2.DisplayUrl for the PNP-* catalog, pointing each product at its branded Plug & Play tile static resource (/resource/PnP_*). Update-only, matched by StockKeepingUnit. Requires deploy_pnp_ux to have deployed the static resources, and insert_pnp_pcm_data to have created the products.
+
+**Class:** `tasks.rlm_sfdmu.LoadSFDMUData`
+
+**Options:**
+
+- `pathtoexportjson`: `datasets/sfdmu/pnp/en-US/pnp-product-images`
+
+---
+
+### `insert_pnp_seed_data`
+
+**Description:** Insert Plug & Play seed records: Account, Contact and BillingAccount for S4G, Bosch Murrhardt and ACA - Arizona Commerce Authority, plus the two Opportunities (S4G - AI CoE and ACA RFP - Innovation Program) that drive the demo threads.
+
+**Class:** `tasks.rlm_sfdmu.LoadSFDMUData`
+
+**Options:**
+
+- `pathtoexportjson`: `datasets/sfdmu/pnp/en-US/pnp-seed`
 
 ---
 
@@ -2845,6 +2942,30 @@
 
 ---
 
+### `provision_pnp_clm_clauses`
+
+**Description:** Create the Plug & Play contract clause library over REST: the Plug_and_Play ClauseCatgConfiguration, the "Plug and Play Membership" DocumentClauseSet (with DefaultLanguage, without which the Document Clause Sets UI hides it) and 6 active DocumentClause records covering confidentiality, intellectual property, sector exclusivity, delivery scope, cancellation and renewal. Writes build/pnp_clm_manifest.json with the clause ids and guids that generate_pnp_contract_template.py stamps into the Word SDTs. Not deployable as metadata: DocumentClauseSet.Category is a restricted picklist fed by the categories that exist in the org, so the id is only known at runtime. Idempotent.
+
+**Class:** `tasks.pnp_clm.ProvisionPnpClmLibrary`
+
+**Options:**
+
+- `stage`: `clauses`
+
+---
+
+### `provision_pnp_clm_template_clauses`
+
+**Description:** Activate the PlugAndPlay_Contract_Template document template and attach the 6 Plug & Play clauses to it as DocumentAuthoredContent, which is what feeds the "Associated Clauses" tab (DocumentTemplateSection does not). Activation is needed because a metadata deploy leaves the template in Draft even when the XML says Active. Requires deploy_pnp_clm and provision_pnp_clm_clauses. Idempotent.
+
+**Class:** `tasks.pnp_clm.ProvisionPnpClmLibrary`
+
+**Options:**
+
+- `stage`: `authored-content`
+
+---
+
 ### `publish_agents`
 
 **Description:** Compile each AiAuthoringBundle under unpackaged/post_agents/aiAuthoringBundles into a runnable BotVersion via `sf agent publish authoring-bundle`. Deploying the bundle metadata alone does not produce a BotVersion; this step does.
@@ -3049,6 +3170,30 @@
 
 ---
 
+### `seed_pnp_approval_approvers`
+
+**Description:** Populate the Quote discount-approval Public Groups for the Plug & Play demo. The RLM_Quote_Smart_Approval flow assigns each step to the Manager / Director / VP groups, but the repo ships them empty. Adds the running admin (Manuel) to the Manager group (level 1, 10-20% discount, submits and self-approves the demo) and the RLM Sales Representative user (Kristen) to the Director group (level 2, >20%). Removes any incorrect user memberships in those groups; leaves nested role groups untouched. Idempotent.
+
+**Class:** `tasks.rlm_apex_file.FileBasedAnonymousApexTask`
+
+**Options:**
+
+- `path`: `scripts/apex/seedPnpApprovalApprovers.apex`
+
+---
+
+### `seed_pnp_demo_context`
+
+**Description:** Populate the Plug & Play context fields on the S4G - AI CoE opportunity and its "Presupuesto AI CoE 2026" quote: executive sponsor, decision process, competitor and risk narrative on the Opportunity; discount rationale, approver, membership term, delivery scope and kickoff date on the Quote. Delivery values match the quote as priced (Ecosystem at the 200.000 base, which is 2 workshops / 8 marketing hours, and an on-site event format required by the Event Design line). Requires deploy_pnp_fields. Idempotent.
+
+**Class:** `tasks.rlm_apex_file.FileBasedAnonymousApexTask`
+
+**Options:**
+
+- `path`: `scripts/apex/seedPnpDemoContext.apex`
+
+---
+
 ### `set_personas_org_wide_defaults`
 
 **Description:** Sets Organization-Wide Defaults for the Sales Rep persona. Sales Cloud objects Account/Asset/Contract/Order → internal Read/Write (all internal users can see and edit); Opportunity stays Private (reps own their pipeline). The product / configuration model (ProductCatalog plus the catalog/config objects below) → Read/Read so the salesrep can browse catalogs and run the Set Up Quote configurator — the PST configuration-rule engine reads those records in the running user's context. Restores the OWD the deleted post_sharing object-meta bundle used to set.
@@ -3203,13 +3348,37 @@
 
 ## UX Personalization
 
-*5 task(s)*
+*7 task(s)*
 
 ### `assemble_and_deploy_ux`
 
 **Description:** Assembles feature-conditional UX metadata (flexipages, layouts, applications, profiles) from base templates and YAML patch files in templates/. Writes assembled SFDX-format output to unpackaged/post_ux/ (git-tracked) and deploys in a single sf project deploy start call. Supports granular invocation via metadata_type and metadata_name options for development and debugging.
 
 **Class:** `tasks.rlm_ux_assembly.AssembleAndDeployUX`
+
+---
+
+### `deploy_pnp_fields`
+
+**Description:** Deploy the Plug & Play demo context fields from unpackaged/post_pnp_fields: 8 Account fields (tier, entity, legal name, member since, location, vertical, program, renewal date), 12 Opportunity fields (opportunity type, location, vertical, executive sponsor, innovation committee date, business case, expected scope, main competitor, competitive position, risk level, decision process, risk notes) and 10 Quote fields (membership term, workshops included, marketing hours, event format, kickoff date, program manager, discount approver, approval date, discount rationale, delivery scope). Also deploys the PnP_Demo_Fields permission set that grants FLS on all of them, plus the artifacts carrying the "Contexto Plug & Play" section: the RLM_Quote_Record_Page FlexiPage (which is what Quote records actually render) and the "RLM Opportunity Layout" page layout (Opportunity has no FlexiPage assigned, so it falls back to the classic layout). Ships too the PnP_Quote_Context_Defaults record-triggered flow, which fills the "Contexto Plug & Play" section of any Quote created from the S4G - AI CoE opportunity and stamps the approval date when the Quote moves to Approved. Run AFTER assemble_and_deploy_ux, which ships its own version of that FlexiPage and that layout without the PnP section.
+
+**Class:** `cumulusci.tasks.salesforce.Deploy`
+
+**Options:**
+
+- `path`: `unpackaged/post_pnp_fields`
+
+---
+
+### `deploy_pnp_ux`
+
+**Description:** Deploy the Plug & Play UX bundle from unpackaged/post_pnp_ux: 6 LWC components and 19 static resources. Exposed components: pnpSalesCockpit (lightning__HomePage, lightning__AppPage), pnpAccountBrief and pnpOpportunityBrief (both lightning__RecordPage and lightning__AppPage). Internal service modules (isExposed=false): pnpCockpitData and pnpBriefData hold the mock data, pnpBriefMotion holds the shared counter/bar animation engine. Static resources: PnP_Logo for the cockpit header, plus the 18 PnP_* product tiles referenced by Product2.DisplayUrl (applied by insert_pnp_product_image_data). The Sales Cockpit renders demo KPIs sourced from the discovery (open pipeline, contracted ARR, billed vs target, at-risk renewals, average discount vs approval threshold, quotes pending approval, milestones pending confirmation, unbilled backlog, configurator adoption) plus forecast, stage funnel, top-selling Ecosystem services, vertical mix, approvals inbox and renewals widgets. Each funnel stage opens a drill-down of accounts ranked by opportunity count; account and opportunity rows navigate to the real record via NavigationMixin, using the org-specific IDs held in the IDS block of pnpCockpitData.js. The Account Brief renders account KPIs (ARR, lifetime value, open pipeline, health score, win rate, days to renewal, bundle adoption, open cases) plus an AI summary, ranked suggestions, relationship map, risk signals, open opportunities and a relationship timeline. The Opportunity Brief renders a stage path, deal KPIs (amount, AI-recalculated probability, overdue close date, days in stage, discount vs approval threshold, quote status, activity count, last touch) plus an AI diagnosis, next best actions, risks, decision-maker map, close checklist and activity timeline. 100% mock data (no Apex, no SOQL); place the components on the Home page and on the Account / Opportunity record pages via App Builder after deploy. The Opportunity Brief is written against the S4G - AI CoE opportunity seeded by scripts/apex/seedPnpS4GAiCoeActivities.apex.
+
+**Class:** `cumulusci.tasks.salesforce.Deploy`
+
+**Options:**
+
+- `path`: `unpackaged/post_pnp_ux`
 
 ---
 

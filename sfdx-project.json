@@ -35,7 +35,9 @@
     { "path": "unpackaged/post_tso" },
     { "path": "unpackaged/post_utils" },
     { "path": "unpackaged/post_ux" },
-    { "path": "unpackaged/post_inapp" }
+    { "path": "unpackaged/post_inapp" },
+    { "path": "unpackaged/post_pnp_ux" },
+    { "path": "unpackaged/post_pnp_fields" }
   ],
   "name": "rlm-base",
   "namespace": "",

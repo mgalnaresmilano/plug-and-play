@@ -1,0 +1,17 @@
+# Prueba A/B para aislar si el fallo de ProductDiscovery es del catálogo PnP
+# o del entorno: mismo ciclo, cuenta S4G, con un SKU de QuantumBit que ya
+# funcionaba antes de cargar el catálogo Plug & Play.
+#
+#   python -m scripts.txn_data_harness.generate --org plug-and-play --config scripts/pnp/s4g_txn_probe.yaml
+
+defaults:
+  target_stage: order_draft
+  with_opportunity: false
+
+scenarios:
+  - account: "S4G"
+    target_stage: order_draft
+    products:
+      - sku: "QB-DB"
+        quantity: 1
+    count: 1

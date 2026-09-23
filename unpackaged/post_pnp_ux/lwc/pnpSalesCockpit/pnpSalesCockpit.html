@@ -1,0 +1,442 @@
+<template>
+    <div class="cockpit">
+        <!-- ===== Cabecera ===== -->
+        <header class="cockpit-header">
+            <div class="header-brand">
+                <div class="brand-mark">
+                    <img src={logoUrl} alt="Plug and Play" />
+                </div>
+                <div class="header-titles">
+                    <p class="greeting">{greetingLine}</p>
+                    <h1 class="cockpit-title">{cardTitle}</h1>
+                </div>
+            </div>
+            <div class="header-controls">
+                <span class="updated-chip" title="Datos de demo (mock)">
+                    <span class="live-dot"></span> Actualizado {updatedLabel}
+                </span>
+                <lightning-combobox
+                    class="control"
+                    label="Periodo"
+                    variant="label-hidden"
+                    value={period}
+                    options={periodOptions}
+                    onchange={handlePeriodChange}
+                ></lightning-combobox>
+                <lightning-combobox
+                    class="control"
+                    label="Divisa"
+                    variant="label-hidden"
+                    value={currency}
+                    options={currencyOptions}
+                    onchange={handleCurrencyChange}
+                ></lightning-combobox>
+            </div>
+        </header>
+
+        <!-- ===== Fila 1: KPIs hero ===== -->
+        <section class="kpi-grid hero-grid">
+            <template for:each={data.heroKpis} for:item="k" for:index="i">
+                <article
+                    key={k.id}
+                    class="kpi-card hero"
+                    data-anim
+                    style={k.cardStyle}
+                >
+                    <div class="kpi-top">
+                        <span class="kpi-icon" style={k.accentStyle}>
+                            <lightning-icon
+                                icon-name={k.icon}
+                                size="small"
+                                variant="inverse"
+                            ></lightning-icon>
+                        </span>
+                        <span class={k.deltaClass}>
+                            <template if:true={k.isUp}>&#9650;</template>
+                            <template if:false={k.isUp}>&#9660;</template>
+                            {k.deltaLabel}
+                        </span>
+                    </div>
+                    <p class="kpi-label">{k.label}</p>
+                    <p
+                        class="kpi-value"
+                        data-counter
+                        data-value={k.value}
+                        data-display={k.display}
+                        data-format={k.format}
+                        data-symbol={k.currencySymbol}
+                    >
+                        {k.display}
+                    </p>
+                    <p class="kpi-sub">{k.sublabel}</p>
+
+                    <template if:true={k.showProgress}>
+                        <div class="progress-track">
+                            <span
+                                class="progress-fill"
+                                data-bar
+                                data-width={k.progressPct}
+                                style={k.accentBg}
+                            ></span>
+                        </div>
+                        <p class="progress-label">
+                            {k.progressPct}% · objetivo {k.goalDisplay}
+                        </p>
+                    </template>
+
+                    <template if:false={k.showProgress}>
+                        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none">
+                            <path class="spark-line" d={k.sparkPath} style={k.accentStroke}></path>
+                        </svg>
+                    </template>
+
+                    <div class="kpi-note">{k.note}</div>
+                </article>
+            </template>
+        </section>
+
+        <!-- ===== Fila 2: gobierno comercial ===== -->
+        <p class="section-title">Gobierno comercial</p>
+        <section class="kpi-grid quad-grid">
+            <template for:each={data.governanceKpis} for:item="k">
+                <article key={k.id} class="kpi-card compact" data-anim style={k.cardStyle}>
+                    <div class="kpi-top">
+                        <span class="kpi-icon sm" style={k.accentStyle}>
+                            <lightning-icon
+                                icon-name={k.icon}
+                                size="x-small"
+                                variant="inverse"
+                            ></lightning-icon>
+                        </span>
+                        <span class={k.deltaClass}>
+                            <template if:true={k.isUp}>&#9650;</template>
+                            <template if:false={k.isUp}>&#9660;</template>
+                            {k.deltaLabel}
+                        </span>
+                    </div>
+                    <p
+                        class="kpi-value sm"
+                        data-counter
+                        data-value={k.value}
+                        data-display={k.display}
+                        data-format={k.format}
+                        data-symbol={k.currencySymbol}
+                    >
+                        {k.display}
+                    </p>
+                    <p class="kpi-label">{k.label}</p>
+                    <p class="kpi-sub">{k.sublabel}</p>
+                    <div class="kpi-note">{k.note}</div>
+                </article>
+            </template>
+        </section>
+
+        <!-- ===== Fila 3: delivery y cash ===== -->
+        <p class="section-title">Delivery &amp; cash</p>
+        <section class="kpi-grid quad-grid">
+            <template for:each={data.deliveryKpis} for:item="k">
+                <article key={k.id} class="kpi-card compact" data-anim style={k.cardStyle}>
+                    <div class="kpi-top">
+                        <span class="kpi-icon sm" style={k.accentStyle}>
+                            <lightning-icon
+                                icon-name={k.icon}
+                                size="x-small"
+                                variant="inverse"
+                            ></lightning-icon>
+                        </span>
+                        <span class={k.deltaClass}>
+                            <template if:true={k.isUp}>&#9650;</template>
+                            <template if:false={k.isUp}>&#9660;</template>
+                            {k.deltaLabel}
+                        </span>
+                    </div>
+                    <p
+                        class="kpi-value sm"
+                        data-counter
+                        data-value={k.value}
+                        data-display={k.display}
+                        data-format={k.format}
+                        data-symbol={k.currencySymbol}
+                    >
+                        {k.display}
+                    </p>
+                    <p class="kpi-label">{k.label}</p>
+                    <p class="kpi-sub">{k.sublabel}</p>
+                    <div class="kpi-note">{k.note}</div>
+                </article>
+            </template>
+        </section>
+
+        <!-- ===== Widgets ===== -->
+        <div class="widgets">
+            <!-- Forecast -->
+            <template if:true={showForecast}>
+                <article class="widget" data-anim>
+                    <div class="widget-head">
+                        <h2>Forecast del trimestre</h2>
+                        <span class="widget-kpi">{forecastAttainmentLabel}</span>
+                    </div>
+                    <div class="stack-bar">
+                        <template for:each={data.forecast.segments} for:item="seg">
+                            <span
+                                key={seg.key}
+                                class="stack-seg"
+                                data-bar
+                                data-width={seg.widthPct}
+                                style={seg.segStyle}
+                                title={seg.tooltip}
+                            ></span>
+                        </template>
+                    </div>
+                    <ul class="legend">
+                        <template for:each={data.forecast.segments} for:item="seg">
+                            <li key={seg.key}>
+                                <span class="dot" style={seg.dotStyle}></span>
+                                {seg.label}
+                                <strong>{seg.display}</strong>
+                            </li>
+                        </template>
+                        <li class="legend-target">
+                            <span class="dot dot-target"></span>
+                            Objetivo <strong>{data.forecast.targetDisplay}</strong>
+                        </li>
+                    </ul>
+                </article>
+            </template>
+
+            <!-- Embudo -->
+            <template if:true={showFunnel}>
+                <article class="widget" data-anim>
+                    <div class="widget-head">
+                        <h2>Embudo por etapa</h2>
+                        <span class="widget-hint">Pincha una etapa para ver las cuentas</span>
+                    </div>
+                    <ul class="funnel">
+                        <template for:each={data.funnel} for:item="f">
+                            <li
+                                key={f.stage}
+                                class="funnel-row"
+                                data-stage={f.id}
+                                onclick={handleFunnelClick}
+                                title={f.tooltip}
+                            >
+                                <span class="funnel-label">{f.stage}</span>
+                                <span class="funnel-track">
+                                    <span
+                                        class="funnel-fill"
+                                        data-bar
+                                        data-width={f.widthPct}
+                                        style={f.fillStyle}
+                                    ></span>
+                                </span>
+                                <span class="funnel-meta">
+                                    <strong>{f.display}</strong>
+                                    <em>{f.count} opp</em>
+                                </span>
+                                <span class="funnel-chevron">&#8250;</span>
+                            </li>
+                        </template>
+                    </ul>
+                </article>
+            </template>
+
+            <!-- Servicios más vendidos -->
+            <template if:true={showServices}>
+                <article class="widget widget-wide" data-anim>
+                    <div class="widget-head">
+                        <h2>Servicios más vendidos</h2>
+                        <span class="widget-hint">Componentes del bundle Ecosystem</span>
+                    </div>
+                    <ul class="services">
+                        <template for:each={data.services} for:item="s">
+                            <li key={s.key} class="service-row">
+                                <span class="service-name">
+                                    {s.name}
+                                    <em class="service-group">{s.group}</em>
+                                </span>
+                                <span class="service-track">
+                                    <span
+                                        class="service-fill"
+                                        data-bar
+                                        data-width={s.widthPct}
+                                        title={s.tooltip}
+                                    ></span>
+                                </span>
+                                <span class="service-amount">{s.display}</span>
+                            </li>
+                        </template>
+                    </ul>
+                </article>
+            </template>
+
+            <!-- Mix por vertical -->
+            <template if:true={showVertical}>
+                <article class="widget" data-anim>
+                    <div class="widget-head">
+                        <h2>Mix por vertical / programa</h2>
+                    </div>
+                    <div class="donut-wrap">
+                        <div class="donut" style={donutStyle}>
+                            <div class="donut-hole"></div>
+                        </div>
+                        <ul class="donut-legend">
+                            <template for:each={data.vertical.items} for:item="v">
+                                <li key={v.label}>
+                                    <span class="dot" style={v.dotStyle}></span>
+                                    {v.label}
+                                    <strong>{v.pct}%</strong>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+                </article>
+            </template>
+
+            <!-- Aprobaciones pendientes -->
+            <template if:true={showApprovals}>
+                <article class="widget widget-wide" data-anim>
+                    <div class="widget-head">
+                        <h2>Aprobaciones pendientes</h2>
+                        <span class="widget-hint">Una submission compone pricing + scope</span>
+                    </div>
+                    <ul class="rows">
+                        <template for:each={data.approvals} for:item="a">
+                            <li
+                                key={a.id}
+                                class="data-row"
+                                data-account={a.account}
+                                onclick={handleRowClick}
+                            >
+                                <span class="row-main">
+                                    <strong>{a.account}</strong>
+                                    <em>{a.program}</em>
+                                </span>
+                                <span class={a.discountClass}>{a.discountLabel}</span>
+                                <span class="row-amount">{a.display}</span>
+                                <span class="row-level">{a.level}</span>
+                                <span class="row-age">{a.age}</span>
+                                <span class="row-chevron">&#8250;</span>
+                            </li>
+                        </template>
+                    </ul>
+                </article>
+            </template>
+
+            <!-- Próximas renovaciones -->
+            <template if:true={showRenewals}>
+                <article class="widget" data-anim>
+                    <div class="widget-head">
+                        <h2>Próximas renovaciones</h2>
+                    </div>
+                    <ul class="rows">
+                        <template for:each={data.renewals} for:item="r">
+                            <li
+                                key={r.id}
+                                class="data-row"
+                                data-account={r.account}
+                                onclick={handleRowClick}
+                            >
+                                <span class={r.statusClass}></span>
+                                <span class="row-main">
+                                    <strong>{r.account}</strong>
+                                    <em>{r.program}</em>
+                                </span>
+                                <span class="row-amount">{r.display}</span>
+                                <span class="row-days">{r.daysLabel}</span>
+                                <span class="row-chevron">&#8250;</span>
+                            </li>
+                        </template>
+                    </ul>
+                </article>
+            </template>
+        </div>
+
+        <footer class="cockpit-footer">
+            Panel de demostración · datos simulados · Revenue Cloud (RLM) nativo
+        </footer>
+
+        <!-- ===== Desglose de una etapa del embudo ===== -->
+        <template if:true={drilldown}>
+            <section class="dd-backdrop" onclick={handleCloseDrilldown}>
+                <div class="dd-modal" onclick={handleModalClick} role="dialog" aria-modal="true">
+                    <header class="dd-head" style={drilldown.headStyle}>
+                        <div class="dd-head-titles">
+                            <p class="dd-eyebrow">Embudo por etapa</p>
+                            <h2 class="dd-title">{drilldown.stage}</h2>
+                            <p class="dd-sub">
+                                {drilldown.countLabel} · {drilldown.totalDisplay}
+                            </p>
+                        </div>
+                        <button
+                            class="dd-close"
+                            type="button"
+                            title="Cerrar"
+                            onclick={handleCloseDrilldown}
+                        >
+                            &#10005;
+                        </button>
+                    </header>
+
+                    <p class="dd-shown">{drilldown.shownLabel}</p>
+
+                    <div class="dd-body">
+                        <template for:each={drilldown.accounts} for:item="a">
+                            <article key={a.id} class="dd-acc">
+                                <div class="dd-acc-head">
+                                    <span
+                                        class={a.nameClass}
+                                        data-record-id={a.recordId}
+                                        onclick={handleOpenRecord}
+                                    >
+                                        {a.name}
+                                        <template if:true={a.isLinked}>
+                                            <span class="dd-go">Ver cuenta &#8250;</span>
+                                        </template>
+                                    </span>
+                                    <span class="dd-acc-amount">{a.display}</span>
+                                </div>
+                                <div class="dd-acc-meta">
+                                    <span class="dd-pill">{a.tier}</span>
+                                    <span class="dd-acc-count">{a.countLabel}</span>
+                                    <span class="dd-acc-owner">{a.owner}</span>
+                                </div>
+                                <div class="dd-acc-track">
+                                    <span class="dd-acc-fill" style={a.barStyle}></span>
+                                </div>
+                                <ul class="dd-opps">
+                                    <template for:each={a.opps} for:item="o">
+                                        <li
+                                            key={o.id}
+                                            class={o.rowClass}
+                                            data-record-id={o.recordId}
+                                            onclick={handleOpenRecord}
+                                        >
+                                            <span class="dd-opp-main">
+                                                <strong>{o.name}</strong>
+                                                <em>
+                                                    {o.probLabel} · cierre {o.close}
+                                                    <template if:true={o.hasFlag}>
+                                                        <span class="dd-flag">{o.flag}</span>
+                                                    </template>
+                                                </em>
+                                            </span>
+                                            <span class="dd-opp-amount">{o.display}</span>
+                                            <template if:true={o.isLinked}>
+                                                <span class="dd-opp-chevron">&#8250;</span>
+                                            </template>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </article>
+                        </template>
+
+                        <p class="dd-rest">
+                            <span>{drilldown.restLabel}</span>
+                            <strong>{drilldown.restDisplay}</strong>
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </template>
+    </div>
+</template>

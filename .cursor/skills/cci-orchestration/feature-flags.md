@@ -3,7 +3,7 @@
 > **Auto-generated** by `scripts/ai/generate_cci_reference.py` from `cumulusci.yml`.  
 > Do not edit manually — re-run the script after changing `cumulusci.yml`.
 
-**41 feature flags**, **85 configuration values**, **41 YAML anchors** under `project.custom`.
+**41 feature flags**, **92 configuration values**, **41 YAML anchors** under `project.custom`.
 
 ---
 
@@ -529,6 +529,13 @@ Non-boolean scalar values under `project.custom` used as YAML anchors for contex
 | `fulfillment_asset_context_name` | `RLM_FulfillmentAssetContext` |
 | `inapp_dataset` | `datasets/sfdmu/inapp` |
 | `locale` | `en_US` |
+| `pnp_billing_dataset` | `datasets/sfdmu/pnp/en-US/pnp-billing` |
+| `pnp_dro_dataset` | `datasets/sfdmu/pnp/en-US/pnp-dro` |
+| `pnp_ecosystem_constraints_data_dir` | `datasets/constraints/pnp/PlugAndPlayEcosystem` |
+| `pnp_pcm_dataset` | `datasets/sfdmu/pnp/en-US/pnp-pcm` |
+| `pnp_pricing_dataset` | `datasets/sfdmu/pnp/en-US/pnp-pricing` |
+| `pnp_product_image_dataset` | `datasets/sfdmu/pnp/en-US/pnp-product-images` |
+| `pnp_seed_dataset` | `datasets/sfdmu/pnp/en-US/pnp-seed` |
 | `prm_pricing_procedure_plan_overlay` | `datasets/procedure_plan_overlays/prm_pricing.json` |
 | `prm_pricing_recipe_table_mappings` | `datasets/tooling/PricingRecipeTableMappings/prm_ngp_default.json` |
 | `procedure_plan_definition_description` | `Procedure Plan Definition for Quote Pricing` |

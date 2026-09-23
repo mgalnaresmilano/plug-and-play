@@ -1,0 +1,118 @@
+// ============================================================================
+// PlugAndPlayEcosystem - constraint model for the Plug & Play Ecosystem bundle
+// ============================================================================
+// Backs demo scene 03 ("Partners Access"): the sales rep activates an optional
+// component and adjusts an attribute, and the constraint engine validates the
+// combination in real time instead of relying on the rep's judgement.
+//
+// LineItem-primary, matching the QuantumBitComplete paradigm: each Product2
+// maps to exactly one CML type, and relations map to the bundle's
+// ProductRelatedComponent ports.
+//
+// Attribute variable names mirror the PCM AttributeDefinition Name with
+// spaces replaced by underscores (same convention as Operating_System /
+// Base_Core_Count in the QuantumBit models).
+// ----------------------------------------------------------------------------
+
+// --- Base type ---
+type LineItem;
+
+// ============================================================================
+// Ecosystem configurable bundle (PNP-ECOSYSTEM)
+// ============================================================================
+type Ecosystem : LineItem {
+
+    // --- Bundle ports (one per ProductRelatedComponent) ---
+    relation expo : Expo;
+
+    relation playbookaccess : PlaybookAccess;
+
+    relation marketresearch : MarketResearch;
+
+    relation emailpromotion : EmailPromotion;
+
+    relation dealflow : Dealflow;
+
+    relation eventdesign : EventDesign;
+
+    relation eventpagecreation : EventPageCreation;
+
+    relation pressrelease : PressRelease;
+
+    relation socialmediaposts : SocialMediaPosts;
+
+    relation reportdesignsupport : ReportDesignSupport;
+
+    relation writtencontent : WrittenContent;
+
+    relation marketingsupport8h : MarketingSupport8h;
+
+    // --- Attributes (PCM ProductAttributeDefinition on PNP-ECOSYSTEM) ---
+    // Workshops and Marketing Hours are backed by Text picklists, because the
+    // attribute-based pricing engine only matches its runtime hash on Text
+    // attributes. A CML variable must be declared with the same type as its
+    // PCM picklist, so these are strings even though they hold numbers --
+    // the same pairing QuantumBitBundle uses (Text picklist -> string,
+    // Number picklist -> int).
+    //
+    // The rules below therefore compare string values instead of doing
+    // arithmetic. No derived variables: every deployed constraint model in
+    // this org sticks to plain attribute comparisons.
+    string Number_of_Workshops = ["2", "4", "6", "8", "10"];
+
+    string Marketing_Hours = ["8", "16", "24", "40"];
+
+    string Event_Format = ["In-Person", "Virtual", "Hybrid"];
+
+    // --- R1: governed ceiling on workshops -------------------------------
+    // Replaces the "Large Custom Membership" empty container: the bundle has
+    // a real limit instead of whatever the rep decides to pick. The picklist
+    // deliberately offers 10 so the rule has something to reject on screen;
+    // 10 is also the only value with no price in the adjustment matrix.
+    constraint(Number_of_Workshops == "2" || Number_of_Workshops == "4"
+            || Number_of_Workshops == "6" || Number_of_Workshops == "8",
+        "El bundle Ecosystem admite un maximo de 8 workshops al anio. Para un volumen mayor hay que cotizar un Custom Program.");
+
+    // --- R2: a virtual event needs its landing page ----------------------
+    require(Event_Format == "Virtual", eventpagecreation[EventPageCreation],
+        "Un formato de evento Virtual requiere el servicio Event Page Creation.");
+
+    // --- R3: on-site branding is incompatible with a virtual event -------
+    constraint(Event_Format == "Virtual" -> eventdesign[EventDesign] == 0,
+        "Event Design & Branding Materials es un servicio presencial: no es compatible con un evento Virtual.");
+
+    // --- R4: marketing hours must cover the workshop load ----------------
+    // 6 or more workshops rules out the smallest marketing package. Stated as
+    // string comparisons: hours "8" is the only value below 16.
+    constraint(Number_of_Workshops == "2" || Number_of_Workshops == "4"
+            || Marketing_Hours != "8",
+        "Con mas de 4 workshops se necesitan al menos 16 horas de General Marketing Support.");
+
+}
+
+// ============================================================================
+// Bundle component leaf types
+// ============================================================================
+type Expo : LineItem;
+
+type PlaybookAccess : LineItem;
+
+type MarketResearch : LineItem;
+
+type EmailPromotion : LineItem;
+
+type Dealflow : LineItem;
+
+type EventDesign : LineItem;
+
+type EventPageCreation : LineItem;
+
+type PressRelease : LineItem;
+
+type SocialMediaPosts : LineItem;
+
+type ReportDesignSupport : LineItem;
+
+type WrittenContent : LineItem;
+
+type MarketingSupport8h : LineItem;

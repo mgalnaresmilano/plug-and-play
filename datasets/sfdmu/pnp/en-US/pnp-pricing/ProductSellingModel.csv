@@ -1,0 +1,3 @@
+$$Name$SellingModelType,Name,PricingTerm,PricingTermUnit,SellingModelType,Status
+Term Annual;TermDefined,Term Annual,1,Annual,TermDefined,Active
+One-Time;OneTime,One-Time,,,OneTime,Active

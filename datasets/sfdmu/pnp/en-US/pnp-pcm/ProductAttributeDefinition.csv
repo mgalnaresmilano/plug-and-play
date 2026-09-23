@@ -1,0 +1,28 @@
+$$AttributeDefinition.Code$Product2.StockKeepingUnit,AttributeCategory.Code,AttributeDefinition.Code,AttributeNameOverride,DefaultValue,IsRequired,IsPriceImpacting,Name,Product2.StockKeepingUnit,ProductClassificationAttribute.Name,Sequence,Status
+ATTR-PNP-WORKSHOPS;PNP-ECOSYSTEM,AC-PNP-CONFIG,ATTR-PNP-WORKSHOPS,Number of Workshops,2,false,true,Number of Workshops,PNP-ECOSYSTEM,PNP Number of Workshops,1,Active
+ATTR-PNP-MKTGHOURS;PNP-ECOSYSTEM,AC-PNP-CONFIG,ATTR-PNP-MKTGHOURS,Marketing Hours,8,false,true,Marketing Hours,PNP-ECOSYSTEM,PNP Marketing Hours,2,Active
+ATTR-PNP-EVENTFORMAT;PNP-ECOSYSTEM,AC-PNP-CONFIG,ATTR-PNP-EVENTFORMAT,Event Format,In-Person,false,false,Event Format,PNP-ECOSYSTEM,PNP Event Format,3,Active
+ATTR-PNP-SVCFAMILY;PNP-SVC-EXPO,AC-PNP-SVCMETA,ATTR-PNP-SVCFAMILY,Service Family,Innovation,false,false,Service Family,PNP-SVC-EXPO,PNP Service Family,1,Active
+ATTR-PNP-SVCTYPE;PNP-SVC-EXPO,AC-PNP-SVCMETA,ATTR-PNP-SVCTYPE,Service Type,Event,false,false,Service Type,PNP-SVC-EXPO,PNP Service Type,2,Active
+ATTR-PNP-SVCFAMILY;PNP-SVC-DEALFLOW,AC-PNP-SVCMETA,ATTR-PNP-SVCFAMILY,Service Family,Innovation,false,false,Service Family,PNP-SVC-DEALFLOW,PNP Service Family,1,Active
+ATTR-PNP-SVCTYPE;PNP-SVC-DEALFLOW,AC-PNP-SVCMETA,ATTR-PNP-SVCTYPE,Service Type,Meeting,false,false,Service Type,PNP-SVC-DEALFLOW,PNP Service Type,2,Active
+ATTR-PNP-SVCFAMILY;PNP-SVC-PLAYBOOK,AC-PNP-SVCMETA,ATTR-PNP-SVCFAMILY,Service Family,Complementary,false,false,Service Family,PNP-SVC-PLAYBOOK,PNP Service Family,1,Active
+ATTR-PNP-SVCTYPE;PNP-SVC-PLAYBOOK,AC-PNP-SVCMETA,ATTR-PNP-SVCTYPE,Service Type,Other,false,false,Service Type,PNP-SVC-PLAYBOOK,PNP Service Type,2,Active
+ATTR-PNP-SVCFAMILY;PNP-SVC-RESEARCH,AC-PNP-SVCMETA,ATTR-PNP-SVCFAMILY,Service Family,Educational,false,false,Service Family,PNP-SVC-RESEARCH,PNP Service Family,1,Active
+ATTR-PNP-SVCTYPE;PNP-SVC-RESEARCH,AC-PNP-SVCMETA,ATTR-PNP-SVCTYPE,Service Type,Report,false,false,Service Type,PNP-SVC-RESEARCH,PNP Service Type,2,Active
+ATTR-PNP-SVCFAMILY;PNP-SVC-EMAIL,AC-PNP-SVCMETA,ATTR-PNP-SVCFAMILY,Service Family,Marketing,false,false,Service Family,PNP-SVC-EMAIL,PNP Service Family,1,Active
+ATTR-PNP-SVCTYPE;PNP-SVC-EMAIL,AC-PNP-SVCMETA,ATTR-PNP-SVCTYPE,Service Type,CRM & Email,false,false,Service Type,PNP-SVC-EMAIL,PNP Service Type,2,Active
+ATTR-PNP-SVCFAMILY;PNP-SVC-EVTDESIGN,AC-PNP-SVCMETA,ATTR-PNP-SVCFAMILY,Service Family,Marketing,false,false,Service Family,PNP-SVC-EVTDESIGN,PNP Service Family,1,Active
+ATTR-PNP-SVCTYPE;PNP-SVC-EVTDESIGN,AC-PNP-SVCMETA,ATTR-PNP-SVCTYPE,Service Type,Brand Design,false,false,Service Type,PNP-SVC-EVTDESIGN,PNP Service Type,2,Active
+ATTR-PNP-SVCFAMILY;PNP-SVC-EVTPAGE,AC-PNP-SVCMETA,ATTR-PNP-SVCFAMILY,Service Family,Marketing,false,false,Service Family,PNP-SVC-EVTPAGE,PNP Service Family,1,Active
+ATTR-PNP-SVCTYPE;PNP-SVC-EVTPAGE,AC-PNP-SVCMETA,ATTR-PNP-SVCTYPE,Service Type,Website,false,false,Service Type,PNP-SVC-EVTPAGE,PNP Service Type,2,Active
+ATTR-PNP-SVCFAMILY;PNP-SVC-PR,AC-PNP-SVCMETA,ATTR-PNP-SVCFAMILY,Service Family,Marketing,false,false,Service Family,PNP-SVC-PR,PNP Service Family,1,Active
+ATTR-PNP-SVCTYPE;PNP-SVC-PR,AC-PNP-SVCMETA,ATTR-PNP-SVCTYPE,Service Type,PR Comms,false,false,Service Type,PNP-SVC-PR,PNP Service Type,2,Active
+ATTR-PNP-SVCFAMILY;PNP-SVC-SOCIAL,AC-PNP-SVCMETA,ATTR-PNP-SVCFAMILY,Service Family,Marketing,false,false,Service Family,PNP-SVC-SOCIAL,PNP Service Family,1,Active
+ATTR-PNP-SVCTYPE;PNP-SVC-SOCIAL,AC-PNP-SVCMETA,ATTR-PNP-SVCTYPE,Service Type,Social Media,false,false,Service Type,PNP-SVC-SOCIAL,PNP Service Type,2,Active
+ATTR-PNP-SVCFAMILY;PNP-SVC-REPORT,AC-PNP-SVCMETA,ATTR-PNP-SVCFAMILY,Service Family,Marketing,false,false,Service Family,PNP-SVC-REPORT,PNP Service Family,1,Active
+ATTR-PNP-SVCTYPE;PNP-SVC-REPORT,AC-PNP-SVCMETA,ATTR-PNP-SVCTYPE,Service Type,Brand Design,false,false,Service Type,PNP-SVC-REPORT,PNP Service Type,2,Active
+ATTR-PNP-SVCFAMILY;PNP-SVC-CONTENT,AC-PNP-SVCMETA,ATTR-PNP-SVCFAMILY,Service Family,Marketing,false,false,Service Family,PNP-SVC-CONTENT,PNP Service Family,1,Active
+ATTR-PNP-SVCTYPE;PNP-SVC-CONTENT,AC-PNP-SVCMETA,ATTR-PNP-SVCTYPE,Service Type,Content Video,false,false,Service Type,PNP-SVC-CONTENT,PNP Service Type,2,Active
+ATTR-PNP-SVCFAMILY;PNP-SVC-MKTG8H,AC-PNP-SVCMETA,ATTR-PNP-SVCFAMILY,Service Family,Marketing,false,false,Service Family,PNP-SVC-MKTG8H,PNP Service Family,1,Active
+ATTR-PNP-SVCTYPE;PNP-SVC-MKTG8H,AC-PNP-SVCMETA,ATTR-PNP-SVCTYPE,Service Type,Gen Marketing,false,false,Service Type,PNP-SVC-MKTG8H,PNP Service Type,2,Active

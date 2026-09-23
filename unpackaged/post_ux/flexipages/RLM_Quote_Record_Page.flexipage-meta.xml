@@ -10,6 +10,9 @@
                             <value>BrowseCatalog</value>
                         </valueListItems>
                         <valueListItems>
+                            <value>Quote.RLM_Submit_for_Approval</value>
+                        </valueListItems>
+                        <valueListItems>
                             <value>CreateRampSchedule</value>
                         </valueListItems>
                         <valueListItems>
@@ -20,9 +23,6 @@
                         </valueListItems>
                         <valueListItems>
                             <value>CreateContract</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Quote.RLM_Submit_for_Approval</value>
                         </valueListItems>
                         <valueListItems>
                             <value>GenerateQuoteDocument</value>
@@ -103,6 +103,12 @@
                         <rightValue>RLM Sales Representative</rightValue>
                     </criteria>
                 </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentName>c:rlmQuoteApprovalBanner</componentName>
+                <identifier>rlm_quote_approval_banner</identifier>
             </componentInstance>
         </itemInstances>
         <name>header</name>

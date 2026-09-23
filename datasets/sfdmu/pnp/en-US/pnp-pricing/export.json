@@ -1,0 +1,41 @@
+{
+  "apiVersion": "67.0",
+  "excludeIdsFromCSVFiles": "true",
+  "objectSets": [
+    {
+      "objects": [
+        {
+          "query": "SELECT Name, Status, PricingTerm, PricingTermUnit, SellingModelType FROM ProductSellingModel ORDER BY Name ASC, SellingModelType ASC",
+          "operation": "Readonly",
+          "externalId": "Name;SellingModelType"
+        },
+        {
+          "query": "SELECT Name, IsActive, IsStandard FROM Pricebook2",
+          "operation": "Readonly",
+          "externalId": "Name;IsStandard"
+        },
+        {
+          "query": "SELECT StockKeepingUnit FROM Product2 WHERE StockKeepingUnit LIKE 'PNP-%' ORDER BY StockKeepingUnit ASC",
+          "operation": "Readonly",
+          "externalId": "StockKeepingUnit"
+        },
+        {
+          "query": "SELECT Name, ScheduleType, IsActive FROM PriceAdjustmentSchedule WHERE ContractId = NULL ORDER BY Name ASC",
+          "operation": "Readonly",
+          "externalId": "Name"
+        },
+        {
+          "query": "SELECT Name, IsActive, IsDerived, Pricebook2Id, Product2Id, ProductSellingModelId, UnitPrice, CurrencyIsoCode FROM PricebookEntry WHERE Product2.StockKeepingUnit LIKE 'PNP-%' ORDER BY Product2.StockKeepingUnit ASC, CurrencyIsoCode DESC",
+          "operation": "Insert",
+          "externalId": "Product2.StockKeepingUnit;ProductSellingModel.Name;CurrencyIsoCode"
+        },
+        {
+          "query": "SELECT AdjustmentType, CurrencyIsoCode, EffectiveFrom, EffectiveTo, LowerBound, PriceAdjustmentScheduleId, PricingTerm, PricingTermUnit, Product2Id, ProductSellingModelId, ScheduleType, SellingModelType, TierType, TierValue, UpperBound FROM PriceAdjustmentTier WHERE Product2.StockKeepingUnit LIKE 'PNP-%' ORDER BY Product2.StockKeepingUnit ASC, TierValue ASC",
+          "operation": "Insert",
+          "externalId": "PriceAdjustmentSchedule.Name;Product2.StockKeepingUnit;ProductSellingModel.Name;ProductSellingModel.SellingModelType;TierType;TierValue;LowerBound;CurrencyIsoCode;EffectiveFrom"
+        }
+      ]
+    }
+  ],
+  "orgs": []
+}

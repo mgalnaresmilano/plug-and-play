@@ -1,0 +1,44 @@
+# Histórico transaccional de la cuenta de demo S4G (hilo A del demo-script).
+#
+#   python -m scripts.txn_data_harness.generate --org plug-and-play --config scripts/pnp/s4g_txn.yaml
+#
+# Genera el ciclo real Quote -> Order -> Activate -> Invoice Draft -> Posted para
+# los tres años de membresía Ecosystem más un add-on, de modo que la cuenta tenga
+# Orders, Billing Schedules y Facturas emitidas por el motor de billing.
+
+defaults:
+  target_stage: invoice_posted
+  with_opportunity: false
+
+scenarios:
+  - account: "S4G"
+    target_stage: invoice_posted
+    products:
+      - sku: "PNP-ECOSYSTEM"
+        quantity: 1
+    count: 1
+    start_date: "2024-07-16"
+
+  - account: "S4G"
+    target_stage: invoice_posted
+    products:
+      - sku: "PNP-ECOSYSTEM"
+        quantity: 1
+    count: 1
+    start_date: "2025-07-16"
+
+  - account: "S4G"
+    target_stage: invoice_posted
+    products:
+      - sku: "PNP-ECOSYSTEM"
+        quantity: 1
+    count: 1
+    start_date: "2026-07-16"
+
+  - account: "S4G"
+    target_stage: invoice_posted
+    products:
+      - sku: "PNP-ADDON-WORKSHOP"
+        quantity: 2
+    count: 1
+    start_date: "2026-05-10"

@@ -1,0 +1,12 @@
+{
+  "apiVersion": "67.0",
+  "excludeIdsFromCSVFiles": "true",
+  "objects": [
+    {
+      "query": "SELECT DisplayUrl, Name, StockKeepingUnit FROM Product2 WHERE StockKeepingUnit LIKE 'PNP-%'",
+      "operation": "Update",
+      "externalId": "StockKeepingUnit"
+    }
+  ],
+  "orgs": []
+}

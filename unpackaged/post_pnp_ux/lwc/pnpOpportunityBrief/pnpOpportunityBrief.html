@@ -1,0 +1,281 @@
+<template>
+    <div class="brief">
+        <!-- ===== Cabecera ===== -->
+        <header class="brief-header">
+            <div class="header-main">
+                <span class="opp-mark">{data.header.probability}</span>
+                <div class="header-titles">
+                    <p class="eyebrow">{cardTitle}</p>
+                    <h1 class="brief-title">{data.header.name}</h1>
+                    <div class="chip-row">
+                        <span class="chip chip-accent">{data.header.amount}</span>
+                        <span class="chip">{data.header.type}</span>
+                        <span class="chip">{data.header.quote}</span>
+                        <span class="chip chip-alert">Cierre {data.header.closeDate} · vencido</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-side">
+                <span class="updated-chip" title="Datos de demo (mock)">
+                    <span class="live-dot"></span> Analizado hoy
+                </span>
+                <lightning-button
+                    variant="brand-outline"
+                    label="Volver a analizar"
+                    icon-name="utility:refresh"
+                    onclick={handleRefresh}
+                ></lightning-button>
+            </div>
+        </header>
+
+        <!-- ===== Ruta de etapas ===== -->
+        <ol class="stage-path">
+            <template for:each={data.stages} for:item="s">
+                <li key={s.id} class={s.stageClass}>{s.label}</li>
+            </template>
+        </ol>
+
+        <!-- ===== KPIs ===== -->
+        <p class="section-title">Indicadores del trato</p>
+        <section class="kpi-grid">
+            <template for:each={data.kpis} for:item="k">
+                <article key={k.id} class={k.cardClass}>
+                    <div class="kpi-top">
+                        <span class="kpi-icon" style={k.iconStyle}>
+                            <lightning-icon
+                                icon-name={k.icon}
+                                size="x-small"
+                                variant="inverse"
+                            ></lightning-icon>
+                        </span>
+                        <span class={k.deltaClass}>
+                            <template if:true={k.showUp}>&#9650;</template>
+                            <template if:true={k.showDown}>&#9660;</template>
+                            {k.deltaLabel}
+                        </span>
+                    </div>
+                    <p class="kpi-label">{k.label}</p>
+
+                    <template if:true={k.isAnimated}>
+                        <p
+                            class="kpi-value"
+                            style={k.valueStyle}
+                            data-counter
+                            data-value={k.value}
+                            data-display={k.display}
+                            data-format={k.format}
+                            data-symbol={k.symbol}
+                        >
+                            {k.display}
+                        </p>
+                    </template>
+                    <template if:true={k.isStatic}>
+                        <p class="kpi-value kpi-value-text" style={k.valueStyle}>{k.display}</p>
+                    </template>
+
+                    <p class="kpi-sub">{k.sublabel}</p>
+
+                    <template if:true={k.hasProgress}>
+                        <div class="progress-track">
+                            <span
+                                class="progress-fill"
+                                style={k.progressStyle}
+                                data-bar
+                                data-width={k.progressWidth}
+                            ></span>
+                        </div>
+                        <p class="progress-label">{k.progressLabel}</p>
+                    </template>
+
+                    <p class="kpi-note">{k.note}</p>
+                </article>
+            </template>
+        </section>
+
+        <div class="widgets">
+            <!-- ===== Diagnóstico del agente ===== -->
+            <template if:true={showDiagnosis}>
+                <section class="widget widget-ai">
+                    <div class="widget-head">
+                        <h2>
+                            <lightning-icon
+                                icon-name="utility:einstein"
+                                size="x-small"
+                                class="head-icon"
+                            ></lightning-icon>
+                            Diagnóstico del agente
+                        </h2>
+                        <span class="recalc-badge">{recalculatedLabel}</span>
+                    </div>
+                    <p class="ai-headline">{data.diagnosis.headline}</p>
+                    <template for:each={data.diagnosis.paragraphs} for:item="p">
+                        <p key={p.id} class="ai-text">{p.text}</p>
+                    </template>
+                    <div class="confidence">
+                        <span class="confidence-label">Confianza del análisis</span>
+                        <div class="confidence-track">
+                            <span
+                                class="confidence-fill"
+                                data-bar
+                                data-width={data.diagnosis.confidence}
+                            ></span>
+                        </div>
+                        <strong>{data.diagnosis.confidence}%</strong>
+                    </div>
+                </section>
+            </template>
+
+            <!-- ===== Próxima mejor acción ===== -->
+            <template if:true={showNextActions}>
+                <section class="widget">
+                    <div class="widget-head">
+                        <h2>
+                            <lightning-icon
+                                icon-name="utility:sparkles"
+                                size="x-small"
+                                class="head-icon"
+                            ></lightning-icon>
+                            Próxima mejor acción
+                        </h2>
+                        <span class="widget-hint">En orden de ejecución</span>
+                    </div>
+                    <ul class="rows">
+                        <template for:each={data.nextActions} for:item="n">
+                            <li
+                                key={n.id}
+                                class="data-row suggestion"
+                                data-id={n.id}
+                                onclick={handleActionClick}
+                            >
+                                <span class="rank">{n.rank}</span>
+                                <span class="row-main">
+                                    <strong>{n.title}</strong>
+                                    <em>{n.detail}</em>
+                                </span>
+                                <span class="row-tail">
+                                    <span class={n.impactClass}>{n.impact}</span>
+                                    <span class="eta">{n.eta}</span>
+                                </span>
+                                <span class="row-chevron">&#8250;</span>
+                            </li>
+                        </template>
+                    </ul>
+                </section>
+            </template>
+
+            <!-- ===== Riesgos ===== -->
+            <template if:true={showRisks}>
+                <section class="widget">
+                    <div class="widget-head">
+                        <h2>Riesgos detectados</h2>
+                        <span class="widget-hint">2 altos · 1 medio · 1 bajo</span>
+                    </div>
+                    <ul class="rows">
+                        <template for:each={data.risks} for:item="r">
+                            <li key={r.id} class="data-row">
+                                <span class={r.severityClass}>{r.severity}</span>
+                                <span class="row-main">
+                                    <strong>{r.title}</strong>
+                                    <em>{r.detail}</em>
+                                </span>
+                                <template if:true={r.hasMitigation}>
+                                    <span class="mitigation">{r.mitigation}</span>
+                                </template>
+                            </li>
+                        </template>
+                    </ul>
+                </section>
+            </template>
+
+            <!-- ===== Mapa de decisores ===== -->
+            <template if:true={showStakeholders}>
+                <section class="widget">
+                    <div class="widget-head">
+                        <h2>Mapa de decisores</h2>
+                        <span class="widget-hint">Influencia estimada</span>
+                    </div>
+                    <ul class="rows">
+                        <template for:each={data.stakeholders} for:item="s">
+                            <li key={s.id} class="data-row stake-row">
+                                <span class="avatar" style={s.avatarStyle}>{s.initials}</span>
+                                <span class="row-main">
+                                    <strong>{s.name}</strong>
+                                    <em>{s.title}</em>
+                                    <div class="influence-track">
+                                        <span
+                                            class="influence-fill"
+                                            style={s.influenceStyle}
+                                            data-bar
+                                            data-width={s.influenceWidth}
+                                        ></span>
+                                    </div>
+                                </span>
+                                <span class="row-tail">
+                                    <span class={s.roleClass}>{s.role}</span>
+                                    <span class={s.stanceClass}>{s.stance}</span>
+                                    <span class="row-age">{s.lastTouch}</span>
+                                </span>
+                            </li>
+                        </template>
+                    </ul>
+                </section>
+            </template>
+
+            <!-- ===== Checklist de cierre ===== -->
+            <template if:true={showChecklist}>
+                <section class="widget">
+                    <div class="widget-head">
+                        <h2>Checklist de cierre</h2>
+                        <span class="widget-kpi">{checklistLabel}</span>
+                    </div>
+                    <div class="progress-track">
+                        <span
+                            class="progress-fill check-progress"
+                            data-bar
+                            data-width={checklistProgress}
+                        ></span>
+                    </div>
+                    <ul class="checklist">
+                        <template for:each={data.checklist} for:item="k">
+                            <li key={k.id} class={k.itemClass}>
+                                <lightning-icon
+                                    icon-name={k.icon}
+                                    size="xx-small"
+                                    class="check-icon"
+                                ></lightning-icon>
+                                <span>{k.label}</span>
+                            </li>
+                        </template>
+                    </ul>
+                </section>
+            </template>
+
+            <!-- ===== Actividad ===== -->
+            <template if:true={showTimeline}>
+                <section class="widget widget-wide">
+                    <div class="widget-head">
+                        <h2>Actividad del trato</h2>
+                        <span class="widget-hint">14 completadas · 4 pendientes</span>
+                    </div>
+                    <ol class="tl">
+                        <template for:each={data.timeline} for:item="t">
+                            <li key={t.id} class={t.itemClass}>
+                                <span class="tl-dot"></span>
+                                <span class="tl-date">{t.date} · {t.type}</span>
+                                <span class="tl-body">
+                                    <strong>{t.title}</strong>
+                                    <em>{t.detail}</em>
+                                </span>
+                            </li>
+                        </template>
+                    </ol>
+                </section>
+            </template>
+        </div>
+
+        <footer class="brief-footer">
+            Panel de demostración · cifras simuladas cuadradas con los registros de
+            {data.header.name}
+        </footer>
+    </div>
+</template>

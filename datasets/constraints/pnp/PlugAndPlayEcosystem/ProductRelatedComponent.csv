@@ -1,0 +1,13 @@
+Id,Name,ParentProductId,ParentProduct.Name,ChildProductId,ChildProduct.Name,ChildProductClassificationId,ChildProductClassification.Name,ProductRelationshipTypeId,ProductRelationshipType.Name,Sequence
+0dSg8000000HbG5EAK,PRC-000000235,01tg8000004eghNAAQ,Ecosystem,01tg8000004eghQAAQ,Expo,,,0yog8000000JP9BAAW,Bundle to Bundle Component Relationship,10
+0dSg8000000HbG7EAK,PRC-000000237,01tg8000004eghNAAQ,Ecosystem,01tg8000004eghSAAQ,Playbook Access,,,0yog8000000JP9BAAW,Bundle to Bundle Component Relationship,10
+0dSg8000000HbG8EAK,PRC-000000238,01tg8000004eghNAAQ,Ecosystem,01tg8000004eghTAAQ,General Market Research & Industry Analysis,,,0yog8000000JP9BAAW,Bundle to Bundle Component Relationship,10
+0dSg8000000HbG9EAK,PRC-000000239,01tg8000004eghNAAQ,Ecosystem,01tg8000004eghUAAQ,Email Promotion & Support,,,0yog8000000JP9BAAW,Bundle to Bundle Component Relationship,10
+0dSg8000000HbG6EAK,PRC-000000236,01tg8000004eghNAAQ,Ecosystem,01tg8000004eghRAAQ,Dealflow,,,0yog8000000JP9BAAW,Bundle to Bundle Component Relationship,20
+0dSg8000000HbGAEA0,PRC-000000240,01tg8000004eghNAAQ,Ecosystem,01tg8000004eghVAAQ,Event Design & Branding Materials,,,0yog8000000JP9BAAW,Bundle to Bundle Component Relationship,20
+0dSg8000000HbGBEA0,PRC-000000241,01tg8000004eghNAAQ,Ecosystem,01tg8000004eghWAAQ,Event Page Creation,,,0yog8000000JP9BAAW,Bundle to Bundle Component Relationship,30
+0dSg8000000HbGCEA0,PRC-000000242,01tg8000004eghNAAQ,Ecosystem,01tg8000004eghXAAQ,Press Release & Media Distribution,,,0yog8000000JP9BAAW,Bundle to Bundle Component Relationship,40
+0dSg8000000HbGDEA0,PRC-000000243,01tg8000004eghNAAQ,Ecosystem,01tg8000004eghYAAQ,Social Media Posts,,,0yog8000000JP9BAAW,Bundle to Bundle Component Relationship,50
+0dSg8000000HbGEEA0,PRC-000000244,01tg8000004eghNAAQ,Ecosystem,01tg8000004eghZAAQ,Report Design Support,,,0yog8000000JP9BAAW,Bundle to Bundle Component Relationship,60
+0dSg8000000HbGFEA0,PRC-000000245,01tg8000004eghNAAQ,Ecosystem,01tg8000004eghaAAA,Written Content & Video Production,,,0yog8000000JP9BAAW,Bundle to Bundle Component Relationship,70
+0dSg8000000HbGGEA0,PRC-000000246,01tg8000004eghNAAQ,Ecosystem,01tg8000004eghbAAA,General Marketing Support - 8h,,,0yog8000000JP9BAAW,Bundle to Bundle Component Relationship,80

@@ -1,0 +1,31 @@
+{
+  "apiVersion": "67.0",
+  "excludeIdsFromCSVFiles": "true",
+  "objectSets": [
+    {
+      "objects": [
+        {
+          "query": "SELECT BillingCity, BillingCountry, BillingPostalCode, BillingState, BillingStreet, CurrencyIsoCode, Description, Industry, Name, NumberOfEmployees, Phone, Type, Website FROM Account",
+          "operation": "Upsert",
+          "externalId": "Name"
+        },
+        {
+          "query": "SELECT AccountId, Account.Name, FirstName, LastName, Name FROM Contact",
+          "operation": "Upsert",
+          "externalId": "Name"
+        },
+        {
+          "query": "SELECT AccountId, Account.Name, BillToContactId, BillToContact.Name, CurrencyIsoCode, IsDefaultBillingProfile, InvoiceDocumentTemplateId, InvoiceDocumentTemplate.Name, Name, PaymentTermId, PaymentTerm.Name, PrimaryBillAddrCity, PrimaryBillAddrCountry, PrimaryBillAddrPostalCode, PrimaryBillAddrState, PrimaryBillAddrStreet, ShouldAttachInvoiceDocToEmail FROM BillingAccount",
+          "operation": "Upsert",
+          "externalId": "Name"
+        },
+        {
+          "query": "SELECT AccountId, Account.Name, Amount, CloseDate, CurrencyIsoCode, Description, Name, Pricebook2Id, Pricebook2.Name, StageName, Type FROM Opportunity",
+          "operation": "Upsert",
+          "externalId": "Name"
+        }
+      ]
+    }
+  ],
+  "orgs": []
+}

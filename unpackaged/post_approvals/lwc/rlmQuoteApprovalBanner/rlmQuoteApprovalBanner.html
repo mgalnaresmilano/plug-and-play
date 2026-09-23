@@ -1,0 +1,31 @@
+<template>
+    <template if:true={showBanner}>
+        <div class={containerClass} role="status">
+            <div class="slds-media__figure">
+                <lightning-icon
+                    icon-name={iconName}
+                    variant="inverse"
+                    size="small"
+                ></lightning-icon>
+            </div>
+            <div class="slds-media__body">
+                <p>
+                    <strong>{title}</strong>
+                    &nbsp;&mdash;&nbsp;{message}
+                </p>
+            </div>
+            <template if:true={needsSubmit}>
+                <div class="slds-media__figure slds-media__figure_reverse">
+                    <lightning-button
+                        variant="brand"
+                        label="Submit for Approval"
+                        title="Someter la quote a aprobación"
+                        icon-name="utility:send"
+                        onclick={handleSubmit}
+                        disabled={submitting}
+                    ></lightning-button>
+                </div>
+            </template>
+        </div>
+    </template>
+</template>

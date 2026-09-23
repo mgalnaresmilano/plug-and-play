@@ -1,0 +1,4 @@
+DependencyScope,DependsOnStepDefinition.Name,FulfillmentStepDefinition.Name,IsCompensateInReverse,Name,PropagateStateToDependentStep
+Plan,Assign Program Manager,Schedule Kickoff Meeting,false,Kickoff After Program Manager,
+Plan,Schedule Kickoff Meeting,Grant Platform Access,false,Platform Access After Kickoff,
+Plan,Confirm Membership Billing,Release Membership Invoice,false,Membership Invoice After Billing,
